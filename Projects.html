@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="NABIL - Projects, Experiments and Ideas">
+<title>My Projects | NABIL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#d4af37;--gold-light:#f1d77a;--bg:#080808;
+--card:#111;--text:#f5f5f5;--muted:#999;--border:#292929
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid var(--border);background:#080808;gap:15px}
+.logo{color:var(--gold);text-decoration:none;font-size:25px;font-weight:bold;letter-spacing:4px}
+.languages{display:flex;gap:8px}
+.languages button{background:transparent;color:white;border:1px solid #444;padding:8px 13px;cursor:pointer;transition:.3s}
+.languages button:hover,.languages button.active{background:var(--gold);color:black;border-color:var(--gold)}
+
+.hero{
+    min-height:520px;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 25px;
+    background-image:
+        radial-gradient(ellipse at 50% 55%,rgba(212,175,55,.17),transparent 50%),
+        linear-gradient(135deg,rgba(17,17,17,.78),rgba(8,8,8,.82) 60%,rgba(23,18,5,.78)),
+        url("projects/projects-hero.jpg.png");
+    background-size:auto,auto,cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(212,175,55,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.045) 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.hero:after{content:"PROJECTS";position:absolute;z-index:-1;font-size:clamp(75px,17vw,210px);font-weight:bold;letter-spacing:15px;color:rgba(255,255,255,.025);white-space:nowrap}
+.hero-label{color:var(--gold);letter-spacing:6px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(48px,8vw,88px);margin:18px 0;letter-spacing:2px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:690px;color:#bbb;font-size:17px}
+.hero-line{width:75px;height:2px;background:var(--gold);margin-top:30px;box-shadow:0 0 15px var(--gold)}
+
+.container{max-width:1200px;margin:auto;padding:30px 25px 90px}
+.intro{max-width:900px;margin:25px auto 65px;padding:30px;text-align:center;background:linear-gradient(135deg,#15130c,#101010);border:1px solid #3a321c;border-left:3px solid var(--gold)}
+.intro p{color:#ccc;font-size:16px}
+.section-heading{text-align:center;margin:55px 0 35px}
+.section-heading small{color:var(--gold);letter-spacing:4px;font-size:11px}
+.section-heading h2{font-size:32px;margin-top:8px}
+.section-heading p{color:var(--muted);margin-top:8px}
+
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.project-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 15px 40px rgba(212,175,55,.07)}
+.project-visual{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+
+/* PROJECT IMAGES */
+.project-visual:before{display:none}
+.project-visual img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.visual-number{
+    position:absolute;
+    bottom:15px;
+    right:20px;
+    z-index:2;
+    color:rgba(212,175,55,.85);
+    font-size:12px;
+    letter-spacing:3px;
+    text-shadow:0 2px 8px #000;
+}
+.website-visual{background:radial-gradient(circle at center,#3a2b0b,#111 70%)}
+.startup-visual{background:radial-gradient(circle at center,#25311e,#101010 75%)}
+.heart-visual{background:radial-gradient(circle at center,#35121e,#10090d 75%)}
+.security-visual{background:radial-gradient(circle at center,#102c31,#080e10 75%)}
+.cyber-visual{background:radial-gradient(circle at center,#30200b,#100d08 75%)}
+
+.project-content{padding:27px;display:flex;flex-direction:column;flex:1}
+.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.project-category{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.status{font-size:11px;padding:5px 10px;border:1px solid #555;color:#ccc;border-radius:3px}
+.status-progress{color:#e5c96e;border-color:#806b2c}
+.status-experiment{color:#8bc9d6;border-color:#315e68}
+.status-research{color:#b9a5e8;border-color:#65518b}
+.status-concept{color:#d7a879;border-color:#805b35}
+.project-content h3{color:var(--gold-light);font-size:23px;margin:16px 0 10px}
+.project-content p{color:var(--muted);font-size:14px;min-height:75px}
+.project-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:25px;padding-top:17px;border-top:1px solid #292929;gap:10px}
+.project-type{color:#777;font-size:12px}
+.project-id{color:var(--gold);font-size:12px;letter-spacing:2px}
+.project-button{display:inline-block;align-self:flex-start;margin-top:22px;padding:10px 19px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:1px;transition:.3s}
+.project-button:hover{background:var(--gold);color:#080808}
+
+.philosophy{margin-top:80px;padding:55px 30px;text-align:center;border:1px solid #38301c;background:radial-gradient(ellipse at center,#211a0b,#101010 75%)}
+.philosophy small{color:var(--gold);letter-spacing:4px}
+.philosophy h2{font-size:clamp(25px,4vw,38px);margin:18px 0}
+.philosophy h2 span{color:var(--gold)}
+.philosophy p{color:#aaa;max-width:700px;margin:auto}
+.back-link{display:inline-block;margin-top:35px;padding:11px 25px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;transition:.3s}
+.back-link:hover{background:var(--gold);color:black}
+footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:#777;font-size:13px}
+[dir="rtl"] .intro{border-left:1px solid #3a321c;border-right:3px solid var(--gold)}
+[dir="rtl"] .project-content{text-align:right}
+[dir="rtl"] .visual-number{right:auto;left:20px}
+[dir="rtl"] .project-button{align-self:flex-start}
+@media(max-width:750px){
+header{padding:18px 5%;flex-wrap:wrap}
+.projects-grid{grid-template-columns:1fr}
+.hero{min-height:450px;padding:70px 20px}
+.project-visual{height:190px}
+.container{padding-left:17px;padding-right:17px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<a href="index.html" class="logo">NABIL</a>
+<div class="languages">
+<button onclick="changeLanguage('en')">EN</button>
+<button onclick="changeLanguage('ar')">AR</button>
+<button onclick="changeLanguage('id')">ID</button>
+</div>
+</header>
+
+<section class="hero">
+<span class="hero-label" id="heroLabel"></span>
+<h1 id="heroTitle"></h1>
+<p id="heroIntro"></p>
+<div class="hero-line"></div>
+</section>
+
+<main class="container">
+<section class="intro"><p id="introText"></p></section>
+
+<section class="section-heading">
+<small id="sectionLabel"></small>
+<h2 id="sectionTitle"></h2>
+<p id="sectionSubtitle"></p>
+</section>
+
+<section class="projects-grid">
+
+<article class="project-card">
+<div class="project-visual website-visual">
+<img src="projects/nabil-website.jpg.png" alt="NABIL Personal Website" loading="lazy">
+<span class="visual-number">PROJECT 01</span>
+</div>
+<div class="project-content">
+<div class="project-top"><span class="project-category" id="cat1"></span><span class="status status-progress" id="status1"></span></div>
+<h3>NABIL Personal Website</h3>
+<p id="desc1"></p>
+<div class="project-bottom"><span class="project-type" id="type1"></span><span class="project-id">01 / 05</span></div>
+<a class="project-button" href="project-details.html?project=website" id="button1"></a>
+</div>
+</article>
+
+<article class="project-card">
+<div class="project-visual startup-visual">
+<img src="projects/startup-platform.jpg.png" alt="Startup Management Platform" loading="lazy">
+<span class="visual-number">PROJECT 02</span>
+</div>
+<div class="project-content">
+<div class="project-top"><span class="project-category" id="cat2"></span><span class="status status-concept" id="status2"></span></div>
+<h3 id="project2Title">Startup Management Platform</h3>
+<p id="desc2"></p>
+<div class="project-bottom"><span class="project-type" id="type2"></span><span class="project-id">02 / 05</span></div>
+<a class="project-button" href="project-details.html?project=startup" id="button2"></a>
+</div>
+</article>
+
+<article class="project-card">
+<div class="project-visual heart-visual">
+<img src="projects/nebula-heart.jpg.png" alt="Nebula Heart particle project" loading="lazy">
+<span class="visual-number">PROJECT 03</span>
+</div>
+<div class="project-content">
+<div class="project-top"><span class="project-category" id="cat3"></span><span class="status status-experiment" id="status3"></span></div>
+<h3>Nebula Heart</h3>
+<p id="desc3"></p>
+<div class="project-bottom"><span class="project-type" id="type3"></span><span class="project-id">03 / 05</span></div>
+<a class="project-button" href="project-details.html?project=nebula" id="button3"></a>
+</div>
+</article>
+
+<article class="project-card">
+<div class="project-visual security-visual">
+<img src="projects/intrusion-detection.jpg.png" alt="AI-Based Intrusion Detection" loading="lazy">
+<span class="visual-number">PROJECT 04</span>
+</div>
+<div class="project-content">
+<div class="project-top"><span class="project-category" id="cat4"></span><span class="status status-research" id="status4"></span></div>
+<h3>AI-Based Intrusion Detection</h3>
+<p id="desc4"></p>
+<div class="project-bottom"><span class="project-type" id="type4"></span><span class="project-id">04 / 05</span></div>
+<a class="project-button" href="project-details.html?project=security" id="button4"></a>
+</div>
+</article>
+
+<article class="project-card">
+<div class="project-visual cyber-visual">
+<img src="projects/cyberguard-ai.jpg.png" alt="CyberGuard AI cybersecurity concept" loading="lazy">
+<span class="visual-number">PROJECT 05</span>
+</div>
+<div class="project-content">
+<div class="project-top"><span class="project-category" id="cat5"></span><span class="status status-concept" id="status5"></span></div>
+<h3>CyberGuard AI</h3>
+<p id="desc5"></p>
+<div class="project-bottom"><span class="project-type" id="type5"></span><span class="project-id">05 / 05</span></div>
+<a class="project-button" href="project-details.html?project=cyberguard" id="button5"></a>
+</div>
+</article>
+
+</section>
+
+<section class="philosophy">
+<small id="philosophyLabel"></small>
+<h2 id="philosophyTitle"></h2>
+<p id="philosophyText"></p>
+<a href="index.html" class="back-link" id="backButton"></a>
+</section>
+</main>
+
+<footer>© <span id="year"></span> NABIL. All Rights Reserved.</footer>
+
+<script>
+const translations={
+en:{
+heroLabel:"IDEAS INTO ACTION",heroTitle:'My <span>Projects</span>',
+heroIntro:"A collection of ideas, experiments, research, and projects that represent my journey in technology and innovation.",
+introText:"Every project begins with an idea. Here, I document my journey of learning, experimenting, building, and developing solutions. Some projects are in progress, some are experiments, and others are future concepts.",
+sectionLabel:"MY WORK & EXPLORATIONS",sectionTitle:"Explore My Projects",sectionSubtitle:"Different interests. One journey of continuous growth.",
+cat1:"Personal Development",status1:"In Development",desc1:"My personal digital space, designed to present my story, education, interests, ambitions, and journey in three languages.",type1:"Website Development",
+cat2:"Entrepreneurship & Business",status2:"Future Concept",project2Title:"Startup Management Platform",desc2:"A future platform concept designed to help organize the journey of building and managing a startup, from business planning and company structure to finances, projects, teams, and growth.",type2:"Business Management · Web Platform",
+cat3:"Creative Programming",status3:"Prototype / Experiment",desc3:"An interactive particle-heart experiment using Python and Pygame, exploring visual effects and hand-tracking interaction.",type3:"Python · Pygame",
+cat4:"Cybersecurity Research",status4:"Research / Learning",desc4:"A learning and research direction exploring Random Forest for network intrusion detection using the CIC-IDS2017 dataset.",type4:"Machine Learning · Security",
+cat5:"Cybersecurity",status5:"Future Concept",desc5:"A future concept focused on exploring intelligent approaches to information protection and cybersecurity.",type5:"AI · Information Security",
+button1:"Explore Project →",button2:"Explore Project →",button3:"Explore Project →",button4:"Explore Project →",button5:"Explore Project →",
+philosophyLabel:"THE PROCESS MATTERS",philosophyTitle:'Building Today. <span>Creating Tomorrow.</span>',philosophyText:"I believe that meaningful projects grow through curiosity, practice, patience, and continuous learning. This page will evolve as I gain experience and turn more ideas into real work.",backButton:"Back to Home"
+},
+ar:{
+heroLabel:"من الأفكار إلى التطبيق",heroTitle:'مشاريعي <span>وأفكاري</span>',
+heroIntro:"مجموعة من الأفكار والتجارب والأبحاث والمشاريع التي تمثل رحلتي في التكنولوجيا والابتكار.",
+introText:"كل مشروع يبدأ بفكرة. هنا أوثق رحلتي في التعلم والتجربة والبناء وتطوير الحلول. بعض المشاريع قيد التطوير، وبعضها تجارب، وبعضها أفكار أتطلع إلى تنفيذها مستقبلاً.",
+sectionLabel:"أعمالي وتجربتي",sectionTitle:"استكشف مشاريعي",sectionSubtitle:"اهتمامات مختلفة، ورحلة واحدة من التطور المستمر.",
+cat1:"مشروع شخصي",status1:"قيد التطوير",desc1:"مساحتي الرقمية الشخصية التي أعمل على تطويرها لعرض قصتي وتعليمي واهتماماتي وطموحاتي ورحلتي بثلاث لغات.",type1:"تطوير المواقع",
+cat2:"ريادة الأعمال والإدارة",status2:"فكرة مستقبلية",project2Title:"منصة إدارة الشركات الناشئة",desc2:"تصور لمنصة مستقبلية تساعد على تنظيم رحلة تأسيس وإدارة شركة ناشئة، من تخطيط الأعمال وهيكلة الشركة إلى التخطيط المالي وإدارة المشاريع والفريق ونمو الأعمال.",type2:"إدارة الأعمال · منصة ويب",
+cat3:"البرمجة الإبداعية",status3:"نموذج وتجربة",desc3:"تجربة تفاعلية لقلب مكوّن من الجسيمات باستخدام Python وPygame، لاستكشاف المؤثرات البصرية والتفاعل مع تتبع اليد.",type3:"Python · Pygame",
+cat4:"أبحاث الأمن السيبراني",status4:"بحث وتعلّم",desc4:"مسار تعلّم وبحث يستكشف استخدام خوارزمية Random Forest في اكتشاف التسلل إلى الشبكات باستخدام مجموعة بيانات CIC-IDS2017.",type4:"تعلم الآلة · الأمن السيبراني",
+cat5:"الأمن السيبراني",status5:"فكرة مستقبلية",desc5:"فكرة مستقبلية لاستكشاف أساليب ذكية لحماية المعلومات وتعزيز الأمن السيبراني.",type5:"الذكاء الاصطناعي · أمن المعلومات",
+button1:"استكشف المشروع ←",button2:"استكشف المشروع ←",button3:"استكشف المشروع ←",button4:"استكشف المشروع ←",button5:"استكشف المشروع ←",
+philosophyLabel:"الرحلة مهمة",philosophyTitle:'نبني اليوم. <span>ونصنع الغد.</span>',philosophyText:"أؤمن أن المشاريع ذات القيمة تنمو بالفضول والتطبيق والصبر والتعلم المستمر. ستتطور هذه الصفحة مع اكتسابي المزيد من الخبرة وتحويل المزيد من الأفكار إلى أعمال حقيقية.",backButton:"العودة إلى الرئيسية"
+},
+id:{
+heroLabel:"DARI IDE MENJADI KARYA",heroTitle:'Proyek <span>Saya</span>',
+heroIntro:"Kumpulan ide, eksperimen, penelitian, dan proyek yang menggambarkan perjalanan saya di bidang teknologi dan inovasi.",
+introText:"Setiap proyek dimulai dari sebuah ide. Di sini, saya mendokumentasikan perjalanan belajar, bereksperimen, membangun, dan mengembangkan solusi. Beberapa proyek sedang dikembangkan, beberapa masih berupa eksperimen, dan lainnya merupakan konsep masa depan.",
+sectionLabel:"KARYA DAN EKSPLORASI SAYA",sectionTitle:"Jelajahi Proyek Saya",sectionSubtitle:"Minat yang berbeda. Satu perjalanan untuk terus berkembang.",
+cat1:"Pengembangan Pribadi",status1:"Dalam Pengembangan",desc1:"Ruang digital pribadi yang saya kembangkan untuk menampilkan cerita, pendidikan, minat, ambisi, dan perjalanan saya dalam tiga bahasa.",type1:"Pengembangan Website",
+cat2:"Kewirausahaan & Bisnis",status2:"Konsep Masa Depan",project2Title:"Platform Manajemen Startup",desc2:"Konsep platform masa depan untuk membantu mengatur proses membangun dan mengelola startup, mulai dari perencanaan bisnis dan struktur perusahaan hingga keuangan, proyek, tim, dan pertumbuhan.",type2:"Manajemen Bisnis · Platform Web",
+cat3:"Pemrograman Kreatif",status3:"Prototipe / Eksperimen",desc3:"Eksperimen hati interaktif berbasis partikel menggunakan Python dan Pygame, untuk mengeksplorasi efek visual dan interaksi pelacakan tangan.",type3:"Python · Pygame",
+cat4:"Penelitian Keamanan Siber",status4:"Penelitian / Pembelajaran",desc4:"Arah pembelajaran dan penelitian yang mengeksplorasi Random Forest untuk mendeteksi intrusi jaringan menggunakan dataset CIC-IDS2017.",type4:"Machine Learning · Keamanan",
+cat5:"Keamanan Siber",status5:"Konsep Masa Depan",desc5:"Konsep masa depan untuk mengeksplorasi pendekatan cerdas dalam perlindungan informasi dan keamanan siber.",type5:"AI · Keamanan Informasi",
+button1:"Jelajahi Proyek →",button2:"Jelajahi Proyek →",button3:"Jelajahi Proyek →",button4:"Jelajahi Proyek →",button5:"Jelajahi Proyek →",
+philosophyLabel:"PROSES ITU PENTING",philosophyTitle:'Membangun Hari Ini. <span>Menciptakan Hari Esok.</span>',philosophyText:"Saya percaya bahwa proyek yang bermakna berkembang melalui rasa ingin tahu, latihan, kesabaran, dan pembelajaran berkelanjutan. Halaman ini akan berkembang seiring bertambahnya pengalaman dan ide-ide baru yang diwujudkan.",backButton:"Kembali ke Beranda"
+}
+};
+
+function changeLanguage(language){
+const t=translations[language];
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+Object.keys(t).forEach(key=>{
+const element=document.getElementById(key);
+if(element)element.innerHTML=t[key];
+});
+document.querySelectorAll(".languages button").forEach(button=>{
+button.classList.toggle("active",button.textContent.toLowerCase()===language);
+});
+localStorage.setItem("nabil-language",language);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+const savedLanguage=localStorage.getItem("nabil-language");
+changeLanguage(savedLanguage&&translations[savedLanguage]?savedLanguage:"en");
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Project Details | NABIL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d4af37;--light:#f1d77a;--bg:#080808;--card:#111;--muted:#999;--border:#292929}
+body{background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.8}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid var(--border)}
+.logo{font-size:25px;letter-spacing:4px;font-weight:bold;color:var(--gold);text-decoration:none}
+.languages{display:flex;gap:8px}
+.languages button{background:transparent;color:white;border:1px solid #444;padding:8px 13px;cursor:pointer}
+.languages button.active,.languages button:hover{background:var(--gold);color:#080808;border-color:var(--gold)}
+.hero{min-height:390px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:65px 20px;background:radial-gradient(ellipse at center,#30250d,#080808 70%);border-bottom:1px solid #302716}
+.hero small{color:var(--gold);letter-spacing:5px}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:20px 0;color:var(--light)}
+.hero p{max-width:700px;color:#bbb}
+.container{max-width:1000px;margin:auto;padding:55px 22px 90px}
+.status{display:inline-block;border:1px solid #806b2c;color:var(--light);padding:5px 13px;font-size:12px;margin-bottom:25px}
+.section{margin-bottom:35px;padding:30px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold)}
+.section h2{color:var(--gold);font-size:22px;margin-bottom:12px}
+.section p{color:#bbb}
+ul{padding-left:22px;color:#bbb}
+li{margin:7px 0}
+[dir="rtl"] .section{border-left:1px solid var(--border);border-right:3px solid var(--gold)}
+[dir="rtl"] ul{padding-left:0;padding-right:22px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
+.actions a{padding:11px 22px;text-decoration:none;border:1px solid var(--gold);color:var(--gold);transition:.3s}
+.actions a:hover{background:var(--gold);color:#080808}
+footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:#777;font-size:13px}
+@media(max-width:600px){header{padding:18px 5%;flex-wrap:wrap}.section{padding:22px}}
+</style>
+</head>
+
+<body>
+<header>
+<a href="index.html" class="logo">NABIL</a>
+<div class="languages">
+<button onclick="changeLanguage('en')">EN</button>
+<button onclick="changeLanguage('ar')">AR</button>
+<button onclick="changeLanguage('id')">ID</button>
+</div>
+</header>
+
+<section class="hero">
+<small id="label"></small>
+<h1 id="title"></h1>
+<p id="intro"></p>
+</section>
+
+<main class="container">
+<div class="status" id="status"></div>
+
+<section class="section">
+<h2 id="overviewTitle"></h2>
+<p id="overview"></p>
+</section>
+
+<section class="section">
+<h2 id="goalsTitle"></h2>
+<ul id="goals"></ul>
+</section>
+
+<section class="section">
+<h2 id="focusTitle"></h2>
+<p id="focus"></p>
+</section>
+
+<section class="section">
+<h2 id="futureTitle"></h2>
+<p id="future"></p>
+</section>
+
+<div class="actions">
+<a href="projects.html" id="backProjects"></a>
+<a href="index.html" id="home"></a>
+</div>
+</main>
+
+<footer>© <span id="year"></span> NABIL. All Rights Reserved.</footer>
+
+<script>
+const projects={
+website:{
+en:{
+title:"NABIL Personal Website",status:"In Development",
+intro:"A personal digital identity and a space to share my journey.",
+overviewTitle:"Project Overview",
+overview:"NABIL is my personal website. It brings together my story, education, university life, interests, projects, ambitions, and future vision in one digital space. The website is designed to support English, Arabic, and Indonesian.",
+goalsTitle:"Main Goals",
+goals:["Present my personal story and educational journey.","Share my interests and learning experiences.","Showcase projects, experiments, and ideas.","Build a consistent personal identity across three languages."],
+focusTitle:"Current Focus",
+focus:"Developing the website structure, improving the visual experience, organizing its sections, and making the language system work consistently.",
+futureTitle:"Future Direction",
+future:"Continue improving the website as my journey develops, adding meaningful experiences and projects over time."
+},
+ar:{
+title:"موقع NABIL الشخصي",status:"قيد التطوير",
+intro:"هوية رقمية شخصية ومساحة لمشاركة رحلتي وتجربتي.",
+overviewTitle:"نبذة عن المشروع",
+overview:"NABIL هو موقعي الشخصي الذي يجمع قصتي وتعليمي وحياتي الجامعية واهتماماتي ومشاريعي وطموحاتي ورؤيتي المستقبلية في مساحة رقمية واحدة. يدعم الموقع الإنجليزية والعربية والإندونيسية.",
+goalsTitle:"الأهداف الرئيسية",
+goals:["عرض قصتي الشخصية ورحلتي التعليمية.","مشاركة اهتماماتي وتجارب التعلم.","عرض المشاريع والتجارب والأفكار.","بناء هوية شخصية متناسقة بثلاث لغات."],
+focusTitle:"ما أعمل عليه حالياً",
+focus:"تطوير هيكل الموقع وتحسين التصميم وتنظيم الأقسام وجعل نظام اللغات يعمل بصورة متناسقة.",
+futureTitle:"التوجه المستقبلي",
+future:"مواصلة تطوير الموقع مع تطور رحلتي، وإضافة التجارب والمشاريع ذات القيمة بمرور الوقت."
+},
+id:{
+title:"Website Pribadi NABIL",status:"Dalam Pengembangan",
+intro:"Identitas digital pribadi dan ruang untuk berbagi perjalanan saya.",
+overviewTitle:"Gambaran Proyek",
+overview:"NABIL adalah website pribadi saya yang menggabungkan cerita, pendidikan, kehidupan kampus, minat, proyek, ambisi, dan visi masa depan dalam satu ruang digital. Website ini mendukung bahasa Inggris, Arab, dan Indonesia.",
+goalsTitle:"Tujuan Utama",
+goals:["Menampilkan cerita pribadi dan perjalanan pendidikan.","Berbagi minat dan pengalaman belajar.","Menampilkan proyek, eksperimen, dan ide.","Membangun identitas pribadi yang konsisten dalam tiga bahasa."],
+focusTitle:"Fokus Saat Ini",
+focus:"Mengembangkan struktur website, meningkatkan tampilan visual, mengatur bagian-bagiannya, dan menyempurnakan sistem bahasa.",
+futureTitle:"Arah Masa Depan",
+future:"Terus mengembangkan website seiring perjalanan saya, dengan menambahkan pengalaman dan proyek yang bermakna."
+}
+},
+startup:{
+en:{
+title:"Startup Management Platform",status:"Future Concept",
+intro:"A concept for organizing the journey of building and managing a startup.",
+overviewTitle:"Project Overview",
+overview:"This is a future platform concept that aims to bring important startup management activities into one organized digital workspace. It is an idea under exploration, not a completed or launched product.",
+goalsTitle:"Proposed Features",
+goals:["Business Planning — organize business ideas, goals, and strategies.","Company Structure — plan roles, responsibilities, and departments.","Financial Planning — organize budgets, costs, and financial goals.","Project Management — track tasks, milestones, and progress.","Team Management — organize team roles and collaboration.","Business Growth — plan development and expansion."],
+focusTitle:"Concept Development",
+focus:"Exploring the possible structure, useful features, and practical needs of a startup management platform.",
+futureTitle:"Future Direction",
+future:"The long-term idea is to develop a useful platform that can support entrepreneurs in planning, organizing, and managing their businesses."
+},
+ar:{
+title:"منصة إدارة الشركات الناشئة",status:"فكرة مستقبلية",
+intro:"تصور لمنصة تساعد على تنظيم رحلة تأسيس وإدارة شركة ناشئة.",
+overviewTitle:"نبذة عن المشروع",
+overview:"هذه فكرة لمنصة مستقبلية تهدف إلى جمع الأنشطة المهمة لتأسيس وإدارة الشركات الناشئة في مساحة رقمية منظمة. لا تزال الفكرة قيد الاستكشاف وليست منتجاً مكتملاً أو مطروحاً للاستخدام.",
+goalsTitle:"الخصائص المقترحة",
+goals:["تخطيط الأعمال — تنظيم أفكار المشروع وأهدافه واستراتيجياته.","هيكلة الشركة — تخطيط الأدوار والمسؤوليات والأقسام.","التخطيط المالي — تنظيم الميزانية والتكاليف والأهداف المالية.","إدارة المشاريع — متابعة المهام والمراحل والتقدم.","إدارة الفريق — تنظيم أدوار الفريق والتعاون.","نمو الأعمال — التخطيط للتطوير والتوسع."],
+focusTitle:"تطوير الفكرة",
+focus:"استكشاف الهيكل المحتمل للمنصة والخصائص المفيدة والاحتياجات العملية لإدارة الشركات الناشئة.",
+futureTitle:"التوجه المستقبلي",
+future:"الفكرة على المدى البعيد هي تطوير منصة مفيدة تساعد رواد الأعمال على تخطيط أعمالهم وتنظيمها وإدارتها."
+},
+id:{
+title:"Platform Manajemen Startup",status:"Konsep Masa Depan",
+intro:"Konsep platform untuk mengatur proses membangun dan mengelola startup.",
+overviewTitle:"Gambaran Proyek",
+overview:"Ini adalah konsep platform masa depan yang bertujuan menggabungkan aktivitas penting dalam membangun dan mengelola startup ke dalam satu ruang digital yang terorganisasi. Ide ini masih dalam tahap eksplorasi, bukan produk yang sudah selesai atau diluncurkan.",
+goalsTitle:"Fitur yang Diusulkan",
+goals:["Perencanaan Bisnis — mengatur ide, tujuan, dan strategi bisnis.","Struktur Perusahaan — merencanakan peran, tanggung jawab, dan departemen.","Perencanaan Keuangan — mengatur anggaran, biaya, dan target keuangan.","Manajemen Proyek — memantau tugas, tahapan, dan perkembangan.","Manajemen Tim — mengatur peran dan kolaborasi tim.","Pertumbuhan Bisnis — merencanakan pengembangan dan ekspansi."],
+focusTitle:"Pengembangan Konsep",
+focus:"Mengeksplorasi struktur platform, fitur yang berguna, dan kebutuhan praktis dalam mengelola startup.",
+futureTitle:"Arah Masa Depan",
+future:"Ide jangka panjangnya adalah mengembangkan platform yang bermanfaat untuk membantu pengusaha merencanakan, mengatur, dan mengelola bisnis."
+}
+},
+nebula:{
+en:{
+title:"Nebula Heart",status:"Prototype / Experiment",
+intro:"An interactive creative programming experiment using particles and hand tracking.",
+overviewTitle:"Project Overview",
+overview:"Nebula Heart is an experimental visual project built with Python and Pygame. It explores a particle-based heart animation and the possibility of interacting with the visual through hand tracking.",
+goalsTitle:"Project Goals",
+goals:["Create a heart shape using particles.","Explore animation and visual effects with Pygame.","Experiment with camera input and hand tracking.","Learn how programming can create interactive visual experiences."],
+focusTitle:"Technical Focus",
+focus:"Python, Pygame, particle systems, camera input, and hand-tracking experiments.",
+futureTitle:"Future Direction",
+future:"Improve the stability of the interaction and explore more creative visual effects."
+},
+ar:{
+title:"Nebula Heart",status:"نموذج وتجربة",
+intro:"تجربة برمجية إبداعية تفاعلية باستخدام الجسيمات وتتبع حركة اليد.",
+overviewTitle:"نبذة عن المشروع",
+overview:"Nebula Heart تجربة بصرية برمجية باستخدام Python وPygame. تستكشف إنشاء قلب متحرك مكوّن من الجسيمات وإمكانية التفاعل معه عن طريق تتبع حركة اليد.",
+goalsTitle:"أهداف المشروع",
+goals:["إنشاء شكل قلب باستخدام الجسيمات.","استكشاف الحركة والمؤثرات البصرية باستخدام Pygame.","تجربة استخدام الكاميرا وتتبع حركة اليد.","التعلم من خلال بناء تجارب بصرية تفاعلية."],
+focusTitle:"الجانب التقني",
+focus:"Python وPygame وأنظمة الجسيمات وإدخال الكاميرا وتجارب تتبع اليد.",
+futureTitle:"التوجه المستقبلي",
+future:"تحسين استقرار التفاعل واستكشاف المزيد من المؤثرات البصرية الإبداعية."
+},
+id:{
+title:"Nebula Heart",status:"Prototipe / Eksperimen",
+intro:"Eksperimen pemrograman kreatif interaktif menggunakan partikel dan pelacakan tangan.",
+overviewTitle:"Gambaran Proyek",
+overview:"Nebula Heart adalah proyek visual eksperimental yang dibuat menggunakan Python dan Pygame. Proyek ini mengeksplorasi animasi hati berbasis partikel dan kemungkinan interaksi melalui pelacakan tangan.",
+goalsTitle:"Tujuan Proyek",
+goals:["Membuat bentuk hati menggunakan partikel.","Mengeksplorasi animasi dan efek visual dengan Pygame.","Bereksperimen dengan input kamera dan pelacakan tangan.","Belajar membuat pengalaman visual yang interaktif melalui pemrograman."],
+focusTitle:"Fokus Teknis",
+focus:"Python, Pygame, sistem partikel, input kamera, dan eksperimen pelacakan tangan.",
+futureTitle:"Arah Masa Depan",
+future:"Meningkatkan kestabilan interaksi dan mengeksplorasi efek visual kreatif lainnya."
+}
+},
+security:{
+en:{
+title:"AI-Based Intrusion Detection",status:"Research / Learning",
+intro:"Exploring machine learning approaches for network intrusion detection.",
+overviewTitle:"Research Overview",
+overview:"A learning and research direction exploring the use of the Random Forest algorithm for network intrusion detection with the CIC-IDS2017 dataset.",
+goalsTitle:"Research Focus",
+goals:["Understand the CIC-IDS2017 dataset.","Explore the Random Forest classification algorithm.","Study network traffic features relevant to intrusion detection.","Learn how machine learning can support cybersecurity."],
+focusTitle:"Technical Focus",
+focus:"Machine learning, Random Forest, network traffic analysis, and cybersecurity research.",
+futureTitle:"Future Direction",
+future:"Continue learning, studying the dataset, and evaluating the approach as the research develops."
+},
+ar:{
+title:"اكتشاف التسلل باستخدام الذكاء الاصطناعي",status:"بحث وتعلّم",
+intro:"استكشاف أساليب تعلم الآلة لاكتشاف التسلل إلى الشبكات.",
+overviewTitle:"نبذة عن البحث",
+overview:"مسار تعلّم وبحث يستكشف استخدام خوارزمية Random Forest لاكتشاف التسلل إلى الشبكات بالاعتماد على مجموعة بيانات CIC-IDS2017.",
+goalsTitle:"محاور البحث",
+goals:["فهم مجموعة بيانات CIC-IDS2017.","استكشاف خوارزمية التصنيف Random Forest.","دراسة خصائص حركة الشبكة المرتبطة باكتشاف التسلل.","التعلم عن دور تعلم الآلة في دعم الأمن السيبراني."],
+focusTitle:"الجانب التقني",
+focus:"تعلم الآلة وRandom Forest وتحليل حركة الشبكة وأبحاث الأمن السيبراني.",
+futureTitle:"التوجه المستقبلي",
+future:"مواصلة التعلم ودراسة مجموعة البيانات وتقييم الأسلوب مع تطور البحث."
+},
+id:{
+title:"Deteksi Intrusi Berbasis AI",status:"Penelitian / Pembelajaran",
+intro:"Mengeksplorasi pendekatan machine learning untuk mendeteksi intrusi jaringan.",
+overviewTitle:"Gambaran Penelitian",
+overview:"Arah pembelajaran dan penelitian yang mengeksplorasi penggunaan algoritma Random Forest untuk mendeteksi intrusi jaringan dengan dataset CIC-IDS2017.",
+goalsTitle:"Fokus Penelitian",
+goals:["Memahami dataset CIC-IDS2017.","Mengeksplorasi algoritma klasifikasi Random Forest.","Mempelajari fitur lalu lintas jaringan yang relevan untuk deteksi intrusi.","Memahami bagaimana machine learning dapat mendukung keamanan siber."],
+focusTitle:"Fokus Teknis",
+focus:"Machine learning, Random Forest, analisis lalu lintas jaringan, dan penelitian keamanan siber.",
+futureTitle:"Arah Masa Depan",
+future:"Melanjutkan pembelajaran, mempelajari dataset, dan mengevaluasi pendekatan seiring perkembangan penelitian."
+}
+},
+cyberguard:{
+en:{
+title:"CyberGuard AI",status:"Future Concept",
+intro:"A future concept exploring intelligent approaches to information protection.",
+overviewTitle:"Concept Overview",
+overview:"CyberGuard AI is a future concept focused on exploring how artificial intelligence could support information protection and cybersecurity. It represents an ambition and an idea, not a completed security product.",
+goalsTitle:"Exploration Areas",
+goals:["Explore AI applications in cybersecurity.","Learn about intelligent threat detection.","Understand information protection principles.","Study how security tools can support organizations."],
+focusTitle:"Concept Focus",
+focus:"Artificial intelligence, cybersecurity, information security, and technology exploration.",
+futureTitle:"Future Direction",
+future:"Continue learning and researching possible solutions before considering any real product development."
+},
+ar:{
+title:"CyberGuard AI",status:"فكرة مستقبلية",
+intro:"فكرة مستقبلية تستكشف أساليب ذكية لحماية المعلومات.",
+overviewTitle:"نبذة عن الفكرة",
+overview:"CyberGuard AI فكرة مستقبلية تركز على استكشاف كيفية الاستفادة من الذكاء الاصطناعي في حماية المعلومات وتعزيز الأمن السيبراني. وهي طموح وفكرة وليست منتجاً أمنياً مكتملاً.",
+goalsTitle:"مجالات الاستكشاف",
+goals:["استكشاف تطبيقات الذكاء الاصطناعي في الأمن السيبراني.","التعلم عن اكتشاف التهديدات الذكي.","فهم مبادئ حماية المعلومات.","دراسة كيفية دعم الأدوات الأمنية للمؤسسات."],
+focusTitle:"محور الفكرة",
+focus:"الذكاء الاصطناعي والأمن السيبراني وأمن المعلومات واستكشاف التكنولوجيا.",
+futureTitle:"التوجه المستقبلي",
+future:"مواصلة التعلم والبحث عن الحلول الممكنة قبل التفكير في تطوير منتج فعلي."
+},
+id:{
+title:"CyberGuard AI",status:"Konsep Masa Depan",
+intro:"Konsep masa depan yang mengeksplorasi pendekatan cerdas untuk perlindungan informasi.",
+overviewTitle:"Gambaran Konsep",
+overview:"CyberGuard AI adalah konsep masa depan yang berfokus pada eksplorasi bagaimana kecerdasan buatan dapat mendukung perlindungan informasi dan keamanan siber. Ini merupakan ambisi dan ide, bukan produk keamanan yang sudah selesai.",
+goalsTitle:"Area Eksplorasi",
+goals:["Mengeksplorasi penerapan AI dalam keamanan siber.","Mempelajari deteksi ancaman secara cerdas.","Memahami prinsip perlindungan informasi.","Mempelajari bagaimana alat keamanan dapat mendukung organisasi."],
+focusTitle:"Fokus Konsep",
+focus:"Kecerdasan buatan, keamanan siber, keamanan informasi, dan eksplorasi teknologi.",
+futureTitle:"Arah Masa Depan",
+future:"Terus belajar dan meneliti solusi yang memungkinkan sebelum mempertimbangkan pengembangan produk nyata."
+}
+}
+};
+
+const params=new URLSearchParams(window.location.search);
+const projectKey=params.get("project");
+const languageOptions=["en","ar","id"];
+
+function changeLanguage(language){
+const project=projects[projectKey]||projects.website;
+const t=project[language]||project.en;
+
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+document.title=t.title+" | NABIL";
+
+document.getElementById("label").textContent=
+language==="ar"?"تفاصيل المشروع":language==="id"?"DETAIL PROYEK":"PROJECT DETAILS";
+document.getElementById("title").textContent=t.title;
+document.getElementById("intro").textContent=t.intro;
+document.getElementById("status").textContent=t.status;
+document.getElementById("overviewTitle").textContent=t.overviewTitle;
+document.getElementById("overview").textContent=t.overview;
+document.getElementById("goalsTitle").textContent=t.goalsTitle;
+document.getElementById("focusTitle").textContent=t.focusTitle;
+document.getElementById("focus").textContent=t.focus;
+document.getElementById("futureTitle").textContent=t.futureTitle;
+document.getElementById("future").textContent=t.future;
+
+const goals=document.getElementById("goals");
+goals.innerHTML="";
+t.goals.forEach(goal=>{
+const li=document.createElement("li");
+li.textContent=goal;
+goals.appendChild(li);
+});
+
+document.getElementById("backProjects").textContent=
+language==="ar"?"العودة إلى المشاريع":language==="id"?"Kembali ke Proyek":"Back to Projects";
+document.getElementById("home").textContent=
+language==="ar"?"الرئيسية":language==="id"?"Beranda":"Home";
+
+document.querySelectorAll(".languages button").forEach(button=>{
+button.classList.toggle("active",button.textContent.toLowerCase()===language);
+});
+localStorage.setItem("nabil-language",language);
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+const savedLanguage=localStorage.getItem("nabil-language");
+changeLanguage(languageOptions.includes(savedLanguage)?savedLanguage:"en");
+</script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root {
+    --black: #0b0b0b;
+    --dark: #111111;
+    --card: #171717;
+
+    --gold: #c9a66b;
+    --gold-light: #e4c995;
+
+    --white: #f5f5f5;
+    --muted: #a5a5a5;
+}
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+html[dir="rtl"],
+body[dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   WELCOME SCREEN
+========================================= */
+
+.welcome-screen,
+.greeting-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #242017 0%,
+            #101010 48%,
+            #080808 100%
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+    position: relative;
+}
+
+
+/* =========================================
+   FIRST SCREEN BACKGROUND
+========================================= */
+
+.welcome-screen {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.68),
+            rgba(0, 0, 0, 0.78)
+        ),
+        url("images/welcome-bg.jpg.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   WELCOME LANGUAGE
+========================================= */
+
+.welcome-language {
+    position: absolute;
+    top: 28px;
+    right: 35px;
+
+    display: flex;
+    gap: 8px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid #555;
+
+    color: var(--muted);
+
+    padding: 7px 12px;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    font-size: 12px;
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+
+/* =========================================
+   WELCOME CONTENT
+========================================= */
+
+.welcome-content,
+.greeting-content {
+    width: 100%;
+    max-width: 650px;
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+.gold-label {
+    color: var(--gold);
+
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+.welcome-logo {
+    font-size: clamp(65px, 12vw, 105px);
+
+    letter-spacing: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.welcome-logo span,
+.logo span {
+    color: var(--gold);
+}
+
+.welcome-subtitle {
+    color: var(--muted);
+
+    letter-spacing: 4px;
+    font-size: 11px;
+
+    margin-top: 8px;
+}
+
+.welcome-line {
+    width: 65px;
+    height: 2px;
+
+    background: var(--gold);
+
+    margin: 30px auto;
+}
+
+.welcome-content h2,
+.greeting-content h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.visitor-description {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+#visitorName {
+    display: block;
+
+    width: 100%;
+    max-width: 380px;
+
+    margin: 0 auto 18px;
+    padding: 15px 18px;
+
+    color: white;
+    background: #171717;
+
+    border: 1px solid #555;
+    outline: none;
+
+    text-align: center;
+    border-radius: 3px;
+}
+
+#visitorName:focus {
+    border-color: var(--gold);
+}
+
+.language-selection {
+    margin-bottom: 22px;
+}
+
+.language-title {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.language-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gold-button {
+    display: inline-block;
+
+    background: var(--gold);
+    color: #111;
+
+    border: 1px solid var(--gold);
+
+    padding: 14px 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gold-button:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.gold-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.welcome-footer {
+    margin-top: 55px;
+
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   PERSONAL GREETING
+========================================= */
+
+.greeting-screen {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.48),
+            rgba(0, 0, 0, 0.62)
+        ),
+        url("images/greeting-bg.webp.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.greeting-content {
+    max-width: 750px;
+}
+
+.greeting-content h1 {
+    font-size: clamp(40px, 8vw, 65px);
+
+    color: var(--gold-light);
+
+    margin-bottom: 15px;
+}
+
+.greeting-message {
+    color: var(--muted);
+
+    max-width: 600px;
+
+    margin: 18px auto 30px;
+
+    line-height: 2;
+}
+
+
+/* =========================================
+   FULL SCREEN HERO IMAGE
+========================================= */
+
+.hero-fullscreen {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+    background: #050505;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+}
+
+.hero-fullscreen-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   HERO IMAGE NAVIGATION HOTSPOTS
+========================================= */
+
+.hero-nav-link {
+    position: absolute;
+
+    top: 2.2%;
+    height: 5.5%;
+
+    z-index: 3;
+
+    display: block;
+    background: transparent;
+}
+
+.hero-nav-home {
+    left: 37.5%;
+    width: 5.5%;
+}
+
+.hero-nav-explore {
+    left: 43.5%;
+    width: 6.5%;
+}
+
+.hero-nav-about {
+    left: 50.5%;
+    width: 5.5%;
+}
+
+.hero-nav-contact {
+    left: 56.5%;
+    width: 7%;
+}
+
+
+/* =========================================
+   LANGUAGE BUTTONS OVER HERO IMAGE
+========================================= */
+
+.hero-language-hotspots {
+    position: absolute;
+
+    top: 2.1%;
+    right: 3.2%;
+
+    height: 5.5%;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    z-index: 4;
+}
+
+.hero-language-hotspots .lang-btn {
+    height: 100%;
+
+    min-width: 35px;
+
+    padding: 0 7px;
+
+    border: 1px solid transparent;
+
+    color: transparent;
+    background: transparent;
+
+    font-size: 11px;
+}
+
+.hero-language-hotspots .lang-btn:hover,
+.hero-language-hotspots .lang-btn.active {
+    color: transparent;
+    border-color: transparent;
+}
+
+
+/* =========================================
+   EXPLORE BUTTON OVER HERO IMAGE
+========================================= */
+
+.hero-explore-link {
+    position: absolute;
+
+    left: 41.5%;
+    top: 61.5%;
+
+    width: 18%;
+    height: 10%;
+
+    z-index: 5;
+
+    cursor: pointer;
+
+    display: block;
+
+    background: transparent;
+    border-radius: 40px;
+}
+
+.hero-explore-link:focus-visible,
+.hero-nav-link:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.explore-section {
+    padding: 100px 7%;
+    background: #101010;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   PAGE CARDS
+========================================= */
+
+.pages-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.page-card {
+    background: var(--card);
+
+    border: 1px solid #292929;
+
+    padding: 30px;
+
+    min-height: 210px;
+
+    position: relative;
+
+    transition: 0.35s;
+}
+
+.page-card:hover {
+    border-color: var(--gold);
+
+    transform: translateY(-7px);
+
+    background: #1d1b17;
+}
+
+.card-number {
+    color: var(--gold);
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.page-card h3 {
+    font-size: 21px;
+    margin: 22px 0 8px;
+}
+
+.page-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-arrow {
+    position: absolute;
+
+    bottom: 22px;
+    right: 25px;
+
+    color: var(--gold);
+    font-size: 20px;
+}
+
+body[dir="rtl"] .card-arrow {
+    right: auto;
+    left: 25px;
+}
+
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about-section {
+    padding: 110px 20px;
+
+    text-align: center;
+
+    max-width: 850px;
+
+    margin: auto;
+}
+
+.about-section > p:last-child {
+    color: var(--muted);
+
+    max-width: 650px;
+
+    margin: 15px auto 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #080808;
+
+    border-top: 1px solid #292929;
+
+    padding: 45px 20px;
+
+    text-align: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+footer p {
+    color: var(--muted);
+
+    margin-top: 10px;
+
+    font-size: 13px;
+}
+
+footer .copyright {
+    color: #666;
+
+    font-size: 11px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   RTL SUPPORT
+========================================= */
+
+html[dir="rtl"],
+body[dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+}
+
+html[dir="rtl"] .welcome-language,
+body[dir="rtl"] .welcome-language {
+    right: auto;
+    left: 35px;
+}
+
+html[dir="rtl"] .gold-label,
+html[dir="rtl"] .welcome-subtitle,
+html[dir="rtl"] .welcome-footer,
+body[dir="rtl"] .gold-label,
+body[dir="rtl"] .welcome-subtitle,
+body[dir="rtl"] .welcome-footer {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .card-arrow,
+body[dir="rtl"] .card-arrow {
+    right: auto;
+    left: 25px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .pages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .explore-section {
+        padding: 80px 5%;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .pages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-fullscreen {
+        height: auto;
+        min-height: 0;
+
+        aspect-ratio: 1648 / 928;
+    }
+
+    .hero-fullscreen-image {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+    }
+
+    .hero-nav-link {
+        display: none;
+    }
+
+    .hero-language-hotspots {
+        display: none;
+    }
+
+    .hero-explore-link {
+        display: none;
+    }
+
+    .welcome-language {
+        top: 18px;
+        right: 18px;
+    }
+
+    html[dir="rtl"] .welcome-language,
+    body[dir="rtl"] .welcome-language {
+        right: auto;
+        left: 18px;
+    }
+
+    .welcome-content h2,
+    .greeting-content h2 {
+        font-size: 21px;
+    }
+
+    .welcome-logo {
+        letter-spacing: 7px;
+    }
+
+    .welcome-footer {
+        margin-top: 35px;
+        line-height: 1.8;
+    }
+
+    .explore-section {
+        padding: 70px 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .page-card {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .about-section {
+        padding: 80px 22px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}

@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Daily Life | NABIL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --dark: #080808;
+            --card: #111111;
+            --light: #f5f5f5;
+            --gray: #b5b5b5;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--light);
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #080808;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+
+        .languages {
+            display: flex;
+            gap: 9px;
+        }
+
+        .languages button {
+            padding: 8px 13px;
+            background: transparent;
+            color: white;
+            border: 1px solid #555;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .languages button.active,
+        .languages button:hover {
+            background: var(--gold);
+            color: black;
+            border-color: var(--gold);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 520px;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.35),
+                    rgba(0,0,0,.55),
+                    #080808
+                ),
+                url("daily-life/street.jpg") center/cover no-repeat;
+
+            border-bottom: 1px solid #59451a;
+        }
+
+        .hero small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            margin: 18px 0;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #eeeeee;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading small {
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            max-width: 650px;
+            margin: 10px auto;
+        }
+
+        /* EXPERIENCE CARDS */
+
+        .experiences {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .experience-card {
+            background: var(--card);
+            border: 1px solid #303030;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .experience-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #c2c2c2;
+        }
+
+        /* PERSONAL STORY */
+
+        .story {
+            margin-top: 80px;
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #38301b;
+            border-left: 3px solid var(--gold);
+            border-radius: 7px;
+        }
+
+        .story h2 {
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .story p {
+            color: #c5c5c5;
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+
+        /* STUDENT LIFE */
+
+        .student-section {
+            margin-top: 75px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .student-section img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid #59451a;
+        }
+
+        .student-text h2 {
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .student-text p {
+            color: #c4c4c4;
+            margin-bottom: 15px;
+        }
+
+        /* DAILY VALUES */
+
+        .values {
+            margin-top: 75px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .value-card {
+            text-align: center;
+            background: #111;
+            padding: 25px 18px;
+            border: 1px solid #292929;
+            border-radius: 6px;
+        }
+
+        .value-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 55px;
+            padding: 11px 24px;
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        [dir="rtl"] .story {
+            border-left: 1px solid #38301b;
+            border-right: 3px solid var(--gold);
+        }
+
+        [dir="rtl"] .student-text {
+            text-align: right;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 420px;
+                padding: 70px 20px;
+            }
+
+            .experiences,
+            .student-section {
+                grid-template-columns: 1fr;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .story {
+                padding: 25px;
+            }
+
+            .experience-card img {
+                height: 220px;
+            }
+
+            .student-section img {
+                height: 270px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">NABIL</a>
+
+    <div class="languages">
+        <button onclick="changeLanguage('en')">EN</button>
+        <button onclick="changeLanguage('ar')">AR</button>
+        <button onclick="changeLanguage('id')">ID</button>
+    </div>
+</header>
+
+<section class="hero">
+    <small id="heroSmall">LIFE BEYOND THE CLASSROOM</small>
+
+    <h1 id="heroTitle">My <span>Daily Life</span></h1>
+
+    <p id="heroText">
+        Discovering Indonesia, experiencing student life,
+        learning new things, and growing every day.
+    </p>
+</section>
+
+<main class="container">
+
+    <section>
+        <div class="section-heading">
+            <small id="exploreSmall">MY EVERYDAY WORLD</small>
+            <h2 id="exploreTitle">Life in Indonesia</h2>
+            <p id="exploreText">
+                Every day brings a new experience, a new lesson,
+                and another opportunity to discover the world around me.
+            </p>
+        </div>
+
+        <div class="experiences">
+
+            <article class="experience-card">
+                <img src="daily-life/street.jpg.png"
+                     alt="Indonesian street life">
+
+                <div class="card-content">
+                    <h3 id="streetTitle">Indonesian Streets</h3>
+                    <p id="streetText">
+                        Exploring the streets, local shops, markets,
+                        and everyday atmosphere of Indonesia.
+                    </p>
+                </div>
+            </article>
+
+            <article class="experience-card">
+                <img src="daily-life/food.jpg.png"
+                     alt="Indonesian local food">
+
+                <div class="card-content">
+                    <h3 id="foodTitle">Food & Local Culture</h3>
+                    <p id="foodText">
+                        Discovering Indonesian food, local traditions,
+                        and the different experiences of daily life.
+                    </p>
+                </div>
+            </article>
+
+            <article class="experience-card">
+                <img src="daily-life/mountains.jpg.png"
+                     alt="Indonesian mountains">
+
+                <div class="card-content">
+                    <h3 id="natureTitle">Nature & Mountains</h3>
+                    <p id="natureText">
+                        Appreciating beautiful landscapes, green
+                        mountains, and peaceful natural places.
+                    </p>
+                </div>
+            </article>
+
+            <article class="experience-card">
+                <img src="daily-life/study.jpg.png"
+                     alt="Student studying">
+
+                <div class="card-content">
+                    <h3 id="studyTitle">Learning & Study</h3>
+                    <p id="studyText">
+                        Spending time learning, completing assignments,
+                        improving knowledge, and developing new skills.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="student-section">
+
+        <img src="daily-life/student.jpg.png"
+             alt="University student life">
+
+        <div class="student-text">
+            <h2 id="studentTitle">My Life as a Student</h2>
+
+            <p id="studentText1">
+                Studying in Indonesia is an important part of my
+                journey. University life gives me opportunities
+                to learn, meet people, and experience a different
+                educational environment.
+            </p>
+
+            <p id="studentText2">
+                Beyond lectures and assignments, student life
+                also means learning independence, managing
+                responsibilities, and adapting to a new culture.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="story">
+
+        <h2 id="storyTitle">My Experience in Indonesia</h2>
+
+        <p id="storyText">
+Living in Indonesia is more than studying at university.
+It is also an opportunity to discover a new country,
+experience a different culture, and learn from everyday life.
+
+As a student, my days include university activities,
+learning, personal responsibilities, and working
+towards my future goals.
+
+Sometimes, the simplest experiences are meaningful:
+walking through local streets, discovering new food,
+visiting beautiful places, or spending quiet time studying.
+
+Every experience teaches me something new.
+This journey is helping me become more independent,
+adapt to different environments, and continue growing.
+        </p>
+
+    </section>
+
+    <section class="values">
+
+        <div class="value-card">
+            <h3 id="disciplineTitle">Discipline</h3>
+            <p id="disciplineText">
+                Learning to manage time and stay committed
+                to personal goals.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3 id="learningTitle">Continuous Learning</h3>
+            <p id="learningText">
+                Improving knowledge and developing new skills
+                through everyday experiences.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3 id="growthTitle">Personal Growth</h3>
+            <p id="growthText">
+                Becoming more independent and learning
+                to adapt to new environments.
+            </p>
+        </div>
+
+    </section>
+
+    <a href="index.html" class="back-link" id="backButton">
+        ← Back to Home
+    </a>
+
+</main>
+
+<footer>
+    © <span id="year"></span> NABIL. All Rights Reserved.
+</footer>
+
+<script>
+
+const translations = {
+
+    en: {
+        heroSmall: "LIFE BEYOND THE CLASSROOM",
+        heroTitle: "My <span>Daily Life</span>",
+        heroText: "Discovering Indonesia, experiencing student life, learning new things, and growing every day.",
+
+        exploreSmall: "MY EVERYDAY WORLD",
+        exploreTitle: "Life in Indonesia",
+        exploreText: "Every day brings a new experience, a new lesson, and another opportunity to discover the world around me.",
+
+        streetTitle: "Indonesian Streets",
+        streetText: "Exploring the streets, local shops, markets, and everyday atmosphere of Indonesia.",
+
+        foodTitle: "Food & Local Culture",
+        foodText: "Discovering Indonesian food, local traditions, and the different experiences of daily life.",
+
+        natureTitle: "Nature & Mountains",
+        natureText: "Appreciating beautiful landscapes, green mountains, and peaceful natural places.",
+
+        studyTitle: "Learning & Study",
+        studyText: "Spending time learning, completing assignments, improving knowledge, and developing new skills.",
+
+        studentTitle: "My Life as a Student",
+        studentText1: "Studying in Indonesia is an important part of my journey. University life gives me opportunities to learn, meet people, and experience a different educational environment.",
+        studentText2: "Beyond lectures and assignments, student life also means learning independence, managing responsibilities, and adapting to a new culture.",
+
+        storyTitle: "My Experience in Indonesia",
+        storyText: "Living in Indonesia is more than studying at university. It is also an opportunity to discover a new country, experience a different culture, and learn from everyday life.\n\nAs a student, my days include university activities, learning, personal responsibilities, and working towards my future goals.\n\nSometimes, the simplest experiences are meaningful: walking through local streets, discovering new food, visiting beautiful places, or spending quiet time studying.\n\nEvery experience teaches me something new. This journey is helping me become more independent, adapt to different environments, and continue growing.",
+
+        disciplineTitle: "Discipline",
+        disciplineText: "Learning to manage time and stay committed to personal goals.",
+
+        learningTitle: "Continuous Learning",
+        learningText: "Improving knowledge and developing new skills through everyday experiences.",
+
+        growthTitle: "Personal Growth",
+        growthText: "Becoming more independent and learning to adapt to new environments.",
+
+        back: "← Back to Home"
+    },
+
+    ar: {
+        heroSmall: "الحياة خارج قاعات الدراسة",
+        heroTitle: "حياتي <span>اليومية</span>",
+        heroText: "اكتشاف إندونيسيا، وخوض تجربة الحياة الطلابية، وتعلم أشياء جديدة، والتطور كل يوم.",
+
+        exploreSmall: "عالمي اليومي",
+        exploreTitle: "الحياة في إندونيسيا",
+        exploreText: "كل يوم يحمل تجربة جديدة ودرساً جديداً وفرصة أخرى لاكتشاف العالم من حولي.",
+
+        streetTitle: "الشوارع الإندونيسية",
+        streetText: "استكشاف الشوارع والمتاجر والأسواق والأجواء اليومية في إندونيسيا.",
+
+        foodTitle: "الطعام والثقافة المحلية",
+        foodText: "اكتشاف الطعام الإندونيسي والتقاليد المحلية والتجارب المختلفة في الحياة اليومية.",
+
+        natureTitle: "الطبيعة والجبال",
+        natureText: "الاستمتاع بالمناظر الجميلة والجبال الخضراء والأماكن الطبيعية الهادئة.",
+
+        studyTitle: "التعلم والدراسة",
+        studyText: "قضاء الوقت في التعلم وإنجاز الواجبات وتحسين المعرفة وتطوير المهارات الجديدة.",
+
+        studentTitle: "حياتي كطالب",
+        studentText1: "الدراسة في إندونيسيا جزء مهم من رحلتي. تمنحني الحياة الجامعية فرصاً للتعلم والتعرف على أشخاص جدد وخوض تجربة تعليمية مختلفة.",
+        studentText2: "الحياة الطلابية لا تقتصر على المحاضرات والواجبات، بل تشمل أيضاً تعلم الاستقلالية وتحمل المسؤوليات والتكيف مع ثقافة جديدة.",
+
+        storyTitle: "تجربتي في إندونيسيا",
+        storyText: "العيش في إندونيسيا أكثر من مجرد الدراسة في الجامعة. إنها أيضاً فرصة لاكتشاف بلد جديد وتجربة ثقافة مختلفة والتعلم من تفاصيل الحياة اليومية.\n\nبصفتي طالباً، تشمل أيامي الأنشطة الجامعية والتعلم والمسؤوليات الشخصية والعمل من أجل أهدافي المستقبلية.\n\nأحياناً تكون أبسط التجارب ذات معنى كبير: المشي في الشوارع المحلية، واكتشاف أطعمة جديدة، وزيارة الأماكن الجميلة، أو قضاء وقت هادئ في الدراسة.\n\nكل تجربة تعلمني شيئاً جديداً. تساعدني هذه الرحلة على أن أصبح أكثر استقلالية، وأن أتأقلم مع البيئات المختلفة، وأن أواصل التطور.",
+
+        disciplineTitle: "الانضباط",
+        disciplineText: "تعلم تنظيم الوقت والالتزام بالأهداف الشخصية.",
+
+        learningTitle: "التعلم المستمر",
+        learningText: "تحسين المعرفة وتطوير مهارات جديدة من خلال التجارب اليومية.",
+
+        growthTitle: "التطور الشخصي",
+        growthText: "أصبح أكثر استقلالية وأتعلم كيفية التكيف مع البيئات الجديدة.",
+
+        back: "← العودة إلى الرئيسية"
+    },
+
+    id: {
+        heroSmall: "KEHIDUPAN DI LUAR RUANG KELAS",
+        heroTitle: "Kehidupan <span>Sehari-hari</span>",
+        heroText: "Mengenal Indonesia, menjalani kehidupan mahasiswa, mempelajari hal baru, dan berkembang setiap hari.",
+
+        exploreSmall: "DUNIA SEHARI-HARI SAYA",
+        exploreTitle: "Kehidupan di Indonesia",
+        exploreText: "Setiap hari membawa pengalaman baru, pelajaran baru, dan kesempatan untuk mengenal dunia di sekitar saya.",
+
+        streetTitle: "Jalanan Indonesia",
+        streetText: "Menjelajahi jalanan, toko lokal, pasar, dan suasana kehidupan sehari-hari di Indonesia.",
+
+        foodTitle: "Makanan & Budaya Lokal",
+        foodText: "Mengenal makanan Indonesia, tradisi lokal, dan berbagai pengalaman dalam kehidupan sehari-hari.",
+
+        natureTitle: "Alam & Pegunungan",
+        natureText: "Menikmati pemandangan indah, pegunungan hijau, dan tempat-tempat alam yang tenang.",
+
+        studyTitle: "Belajar & Pendidikan",
+        studyText: "Menghabiskan waktu untuk belajar, menyelesaikan tugas, meningkatkan pengetahuan, dan mengembangkan keterampilan baru.",
+
+        studentTitle: "Kehidupan Saya sebagai Mahasiswa",
+        studentText1: "Belajar di Indonesia merupakan bagian penting dari perjalanan saya. Kehidupan kampus memberi saya kesempatan untuk belajar, bertemu orang baru, dan merasakan lingkungan pendidikan yang berbeda.",
+        studentText2: "Selain kuliah dan tugas, kehidupan mahasiswa juga berarti belajar mandiri, mengelola tanggung jawab, dan beradaptasi dengan budaya baru.",
+
+        storyTitle: "Pengalaman Saya di Indonesia",
+        storyText: "Tinggal di Indonesia bukan hanya tentang belajar di universitas. Ini juga merupakan kesempatan untuk mengenal negara baru, mengalami budaya yang berbeda, dan belajar dari kehidupan sehari-hari.\n\nSebagai mahasiswa, hari-hari saya mencakup kegiatan kampus, belajar, tanggung jawab pribadi, dan berusaha mencapai tujuan masa depan.\n\nTerkadang, pengalaman sederhana memiliki makna tersendiri: berjalan di jalanan lokal, mengenal makanan baru, mengunjungi tempat-tempat indah, atau menghabiskan waktu dengan tenang untuk belajar.\n\nSetiap pengalaman mengajarkan sesuatu yang baru. Perjalanan ini membantu saya menjadi lebih mandiri, beradaptasi dengan lingkungan yang berbeda, dan terus berkembang.",
+
+        disciplineTitle: "Disiplin",
+        disciplineText: "Belajar mengatur waktu dan tetap berkomitmen pada tujuan pribadi.",
+
+        learningTitle: "Belajar Berkelanjutan",
+        learningText: "Meningkatkan pengetahuan dan mengembangkan keterampilan baru melalui pengalaman sehari-hari.",
+
+        growthTitle: "Pengembangan Diri",
+        growthText: "Menjadi lebih mandiri dan belajar beradaptasi dengan lingkungan baru.",
+
+        back: "← Kembali ke Beranda"
+    }
+};
+
+function changeLanguage(language) {
+
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    Object.keys(t).forEach(key => {
+
+        const element = document.getElementById(key);
+
+        if (!element) return;
+
+        if (key === "heroTitle") {
+            element.innerHTML = t[key];
+        } else {
+            element.textContent = t[key];
+        }
+    });
+
+    document.querySelectorAll(".languages button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.textContent.toLowerCase() === language
+        );
+    });
+
+    localStorage.setItem("nabil-language", language);
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const savedLanguage = localStorage.getItem("nabil-language");
+
+changeLanguage(
+    savedLanguage && translations[savedLanguage]
+        ? savedLanguage
+        : "en"
+);
+
+</script>
+
+</body>
+</html>

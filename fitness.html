@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>Fitness & Gym | NABIL</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .fitness-page {
+            background: #0b0b0b;
+            color: #f4f0e8;
+            min-height: 100vh;
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+        }
+
+        /* FITNESS HERO */
+
+        .fitness-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 90px 9%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.65),
+                    rgba(0,0,0,.25)
+                ),
+                url('fitness/fitness.jpg.png') center/cover no-repeat;
+
+            border-bottom: 1px solid rgba(212,175,55,.3);
+        }
+
+        .fitness-hero-content {
+            max-width: 750px;
+        }
+
+        .fitness-label {
+            color: #d4af37;
+            letter-spacing: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .fitness-hero h1 {
+            font-size: clamp(42px, 7vw, 85px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .fitness-hero h1 span {
+            color: #d4af37;
+        }
+
+        .fitness-hero p {
+            color: #e0e0e0;
+            line-height: 1.9;
+            font-size: 16px;
+            max-width: 600px;
+        }
+
+        /* MAIN SECTION */
+
+        .fitness-section {
+            padding: 90px 9%;
+        }
+
+        .fitness-section-title {
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .fitness-section h2 {
+            font-size: clamp(28px, 4vw, 45px);
+            margin-bottom: 22px;
+        }
+
+        .fitness-intro {
+            max-width: 760px;
+            color: #aaa;
+            line-height: 2;
+            margin-bottom: 45px;
+        }
+
+        /* FITNESS CARDS */
+
+        .fitness-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .fitness-card {
+            background: linear-gradient(145deg, #171717, #101010);
+            border: 1px solid rgba(212,175,55,.2);
+            padding: 35px;
+            transition: .3s ease;
+        }
+
+        .fitness-card:hover {
+            transform: translateY(-6px);
+            border-color: #d4af37;
+            background: linear-gradient(145deg, #201d16, #111);
+        }
+
+        .fitness-card .number {
+            color: #d4af37;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .fitness-card h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .fitness-card p {
+            color: #aaa;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* QUOTE */
+
+        .fitness-quote {
+            background: #14120c;
+            border-left: 3px solid #d4af37;
+            padding: 45px;
+            margin-top: 45px;
+        }
+
+        .fitness-quote p {
+            font-size: clamp(20px, 3vw, 30px);
+            line-height: 1.7;
+            color: #eee;
+            font-weight: 600;
+        }
+
+        .fitness-quote span {
+            color: #d4af37;
+            display: block;
+            margin-top: 20px;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        /* BACK BUTTON */
+
+        .fitness-back {
+            display: inline-block;
+            margin-top: 35px;
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            padding: 13px 25px;
+            transition: .3s;
+        }
+
+        .fitness-back:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        /* RTL */
+
+        .fitness-page[dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .fitness-page[dir="rtl"] .fitness-quote {
+            border-left: none;
+            border-right: 3px solid #d4af37;
+        }
+
+        .fitness-page[dir="rtl"] .fitness-label,
+        .fitness-page[dir="rtl"] .fitness-section-title {
+            letter-spacing: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            .fitness-hero {
+                min-height: 65vh;
+                padding: 70px 7%;
+                background-position: center;
+            }
+
+            .fitness-section {
+                padding: 65px 7%;
+            }
+
+            .fitness-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fitness-card {
+                padding: 27px;
+            }
+
+            .fitness-quote {
+                padding: 30px;
+            }
+
+            .fitness-label {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body class="fitness-page">
+
+    <!-- HERO -->
+
+    <header class="fitness-hero">
+        <div class="fitness-hero-content">
+
+            <div class="fitness-label" data-i18n="fitnessLabel">
+                STRENGTH • DISCIPLINE • CONSISTENCY
+            </div>
+
+            <h1 data-i18n="fitnessTitle">
+                The Journey of <span>Strength</span>
+            </h1>
+
+            <p data-i18n="fitnessSubtitle">
+                Fitness is more than physical strength. It is a journey of discipline, patience, consistency, and personal growth.
+            </p>
+
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+        <section class="fitness-section">
+
+            <div class="fitness-section-title" data-i18n="fitnessIntroLabel">
+                BEYOND THE GYM
+            </div>
+
+            <h2 data-i18n="fitnessIntroTitle">
+                Building a Stronger Version of Myself
+            </h2>
+
+            <p class="fitness-intro" data-i18n="fitnessIntro">
+                My fitness journey represents my interest in becoming stronger, healthier, and more disciplined. Every workout is an opportunity to challenge myself and improve step by step.
+            </p>
+
+            <!-- FITNESS CARDS -->
+
+            <div class="fitness-grid">
+
+                <article class="fitness-card">
+                    <div class="number">01 / TRAINING</div>
+
+                    <h3 data-i18n="fitnessTrainingTitle">
+                        Gym Training
+                    </h3>
+
+                    <p data-i18n="fitnessTraining">
+                        Training is an opportunity to challenge my limits, develop physical strength, and build consistency through effort.
+                    </p>
+                </article>
+
+                <article class="fitness-card">
+                    <div class="number">02 / HEALTH</div>
+
+                    <h3 data-i18n="fitnessHealthTitle">
+                        Health & Fitness
+                    </h3>
+
+                    <p data-i18n="fitnessHealth">
+                        Physical fitness is an important part of a balanced lifestyle. Taking care of the body supports energy and daily activities.
+                    </p>
+                </article>
+
+                <article class="fitness-card">
+                    <div class="number">03 / DISCIPLINE</div>
+
+                    <h3 data-i18n="fitnessDisciplineTitle">
+                        Discipline
+                    </h3>
+
+                    <p data-i18n="fitnessDiscipline">
+                        Progress requires patience and commitment. Discipline means continuing to work toward a goal even when motivation changes.
+                    </p>
+                </article>
+
+                <article class="fitness-card">
+                    <div class="number">04 / PROGRESS</div>
+
+                    <h3 data-i18n="fitnessProgressTitle">
+                        Personal Progress
+                    </h3>
+
+                    <p data-i18n="fitnessProgress">
+                        Every small improvement matters. My focus is on gradual progress rather than comparing my journey with others.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- MOTIVATIONAL QUOTE -->
+
+            <div class="fitness-quote">
+
+                <p data-i18n="fitnessQuote">
+                    "You must fight for your dreams. Progress begins when discipline becomes stronger than excuses."
+                </p>
+
+                <span>NABIL / PERSONAL PHILOSOPHY</span>
+
+            </div>
+
+            <!-- BACK HOME -->
+
+            <a href="index.html" class="fitness-back" data-i18n="fitnessBack">
+                ← Back to Home
+            </a>
+
+        </section>
+    </main>
+
+    <!-- THREE LANGUAGE SYSTEM -->
+
+    <script>
+        const fitnessTranslations = {
+
+            en: {
+                fitnessLabel: "STRENGTH • DISCIPLINE • CONSISTENCY",
+
+                fitnessTitle: "The Journey of <span>Strength</span>",
+
+                fitnessSubtitle: "Fitness is more than physical strength. It is a journey of discipline, patience, consistency, and personal growth.",
+
+                fitnessIntroLabel: "BEYOND THE GYM",
+
+                fitnessIntroTitle: "Building a Stronger Version of Myself",
+
+                fitnessIntro: "My fitness journey represents my interest in becoming stronger, healthier, and more disciplined. Every workout is an opportunity to challenge myself and improve step by step.",
+
+                fitnessTrainingTitle: "Gym Training",
+
+                fitnessTraining: "Training is an opportunity to challenge my limits, develop physical strength, and build consistency through effort.",
+
+                fitnessHealthTitle: "Health & Fitness",
+
+                fitnessHealth: "Physical fitness is an important part of a balanced lifestyle. Taking care of the body supports energy and daily activities.",
+
+                fitnessDisciplineTitle: "Discipline",
+
+                fitnessDiscipline: "Progress requires patience and commitment. Discipline means continuing to work toward a goal even when motivation changes.",
+
+                fitnessProgressTitle: "Personal Progress",
+
+                fitnessProgress: "Every small improvement matters. My focus is on gradual progress rather than comparing my journey with others.",
+
+                fitnessQuote: "\"You must fight for your dreams. Progress begins when discipline becomes stronger than excuses.\"",
+
+                fitnessBack: "← Back to Home"
+            },
+
+            ar: {
+                fitnessLabel: "القوة • الانضباط • الاستمرارية",
+
+                fitnessTitle: "رحلة <span>القوة</span>",
+
+                fitnessSubtitle: "اللياقة ليست مجرد قوة جسدية، بل رحلة من الانضباط والصبر والاستمرارية والتطور الشخصي.",
+
+                fitnessIntroLabel: "ما وراء الجيم",
+
+                fitnessIntroTitle: "بناء نسخة أقوى من نفسي",
+
+                fitnessIntro: "تمثل رحلتي الرياضية اهتمامي بأن أصبح أقوى وأكثر صحة وانضباطاً. كل تمرين فرصة لتحدي نفسي والتحسن خطوة بعد خطوة.",
+
+                fitnessTrainingTitle: "تمارين الجيم",
+
+                fitnessTraining: "التدريب فرصة لتحدي حدودي وتطوير القوة الجسدية وبناء الاستمرارية من خلال الجهد.",
+
+                fitnessHealthTitle: "الصحة واللياقة",
+
+                fitnessHealth: "اللياقة البدنية جزء مهم من نمط الحياة المتوازن. فالاهتمام بالجسم يساعد على الحفاظ على النشاط وممارسة الأنشطة اليومية.",
+
+                fitnessDisciplineTitle: "الانضباط",
+
+                fitnessDiscipline: "يتطلب التقدم الصبر والالتزام. ويعني الانضباط مواصلة العمل نحو الهدف حتى عندما يتغير الحماس.",
+
+                fitnessProgressTitle: "التطور الشخصي",
+
+                fitnessProgress: "كل تحسن صغير له قيمة. أركز على التطور التدريجي بدلاً من مقارنة رحلتي بالآخرين.",
+
+                fitnessQuote: "\"يجب أن تناضل من أجل أحلامك. يبدأ التقدم عندما يصبح الانضباط أقوى من الأعذار.\"",
+
+                fitnessBack: "← العودة إلى الرئيسية"
+            },
+
+            id: {
+                fitnessLabel: "KEKUATAN • DISIPLIN • KONSISTENSI",
+
+                fitnessTitle: "Perjalanan <span>Kekuatan</span>",
+
+                fitnessSubtitle: "Kebugaran bukan hanya tentang kekuatan fisik. Ini adalah perjalanan disiplin, kesabaran, konsistensi, dan perkembangan diri.",
+
+                fitnessIntroLabel: "LEBIH DARI SEKADAR GYM",
+
+                fitnessIntroTitle: "Membangun Versi Diri yang Lebih Kuat",
+
+                fitnessIntro: "Perjalanan kebugaran saya mencerminkan keinginan untuk menjadi lebih kuat, lebih sehat, dan lebih disiplin. Setiap latihan adalah kesempatan untuk menantang diri sendiri dan berkembang selangkah demi selangkah.",
+
+                fitnessTrainingTitle: "Latihan Gym",
+
+                fitnessTraining: "Latihan adalah kesempatan untuk menantang batas diri, mengembangkan kekuatan fisik, dan membangun konsistensi melalui usaha.",
+
+                fitnessHealthTitle: "Kesehatan & Kebugaran",
+
+                fitnessHealth: "Kebugaran fisik merupakan bagian penting dari gaya hidup seimbang. Menjaga tubuh membantu mendukung energi dan aktivitas sehari-hari.",
+
+                fitnessDisciplineTitle: "Disiplin",
+
+                fitnessDiscipline: "Kemajuan membutuhkan kesabaran dan komitmen. Disiplin berarti terus berusaha mencapai tujuan meskipun motivasi berubah.",
+
+                fitnessProgressTitle: "Perkembangan Pribadi",
+
+                fitnessProgress: "Setiap peningkatan kecil berarti. Fokus saya adalah perkembangan bertahap, bukan membandingkan perjalanan saya dengan orang lain.",
+
+                fitnessQuote: "\"Kamu harus berjuang untuk impianmu. Kemajuan dimulai ketika disiplin menjadi lebih kuat daripada alasan.\"",
+
+                fitnessBack: "← Kembali ke Beranda"
+            }
+        };
+
+        function setFitnessLanguage(lang) {
+
+            const translations =
+                fitnessTranslations[lang] || fitnessTranslations.en;
+
+            document.documentElement.lang = lang;
+
+            document.documentElement.dir =
+                lang === "ar" ? "rtl" : "ltr";
+
+            document.body.dir =
+                lang === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+
+                const key = element.dataset.i18n;
+
+                if (translations[key]) {
+                    element.innerHTML = translations[key];
+                }
+
+            });
+        }
+
+        // Read the language saved by the main NABIL website
+
+        const savedFitnessLanguage =
+            localStorage.getItem("nabil-language") || "en";
+
+        setFitnessLanguage(savedFitnessLanguage);
+
+    </script>
+
+</body>
+</html>

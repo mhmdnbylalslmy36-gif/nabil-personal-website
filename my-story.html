@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="NABIL - My Personal Story and Journey">
+
+<title>My Story & Journey | NABIL</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#d4af37;
+    --gold-light:#f1d77a;
+    --bg:#080808;
+    --card:#111;
+    --text:#f5f5f5;
+    --muted:#aaa;
+    --border:#292929;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.8;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 8%;
+    background:#080808;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    color:var(--gold);
+    text-decoration:none;
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:4px;
+}
+
+.languages{
+    display:flex;
+    gap:8px;
+}
+
+.languages button{
+    background:transparent;
+    color:white;
+    border:1px solid #444;
+    padding:8px 13px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.languages button.active,
+.languages button:hover{
+    background:var(--gold);
+    color:#000;
+    border-color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    min-height:600px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 25px;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url("images/story/hero.jpg") center/cover no-repeat;
+}
+
+.hero-label{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,85px);
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:700px;
+    color:#ccc;
+    font-size:17px;
+}
+
+.hero-line{
+    width:85px;
+    height:2px;
+    background:var(--gold);
+    margin-top:35px;
+    box-shadow:0 0 15px var(--gold);
+}
+
+/* INTRO */
+
+.intro{
+    max-width:900px;
+    margin:65px auto;
+    padding:35px;
+    text-align:center;
+    border:1px solid #3a321c;
+    background:linear-gradient(135deg,#17140c,#101010);
+}
+
+.intro h2{
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.intro p{
+    color:#bbb;
+}
+
+/* JOURNEY */
+
+.journey{
+    max-width:1100px;
+    margin:auto;
+    padding:20px 25px 100px;
+}
+
+.section-heading{
+    text-align:center;
+    margin:50px 0;
+}
+
+.section-heading small{
+    color:var(--gold);
+    letter-spacing:4px;
+}
+
+.section-heading h2{
+    font-size:35px;
+    margin-top:10px;
+}
+
+/* CHAPTER */
+
+.chapter{
+    margin-bottom:85px;
+    background:var(--card);
+    border:1px solid var(--border);
+    overflow:hidden;
+    transition:.3s;
+}
+
+.chapter:hover{
+    border-color:var(--gold);
+    box-shadow:0 15px 40px rgba(212,175,55,.07);
+}
+
+.chapter-image{
+    height:430px;
+    position:relative;
+    overflow:hidden;
+}
+
+.chapter-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .7s;
+}
+
+.chapter:hover .chapter-image img{
+    transform:scale(1.04);
+}
+
+.chapter-number{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:rgba(0,0,0,.8);
+    color:var(--gold);
+    padding:8px 16px;
+    letter-spacing:2px;
+    font-size:12px;
+    border:1px solid var(--gold);
+}
+
+.chapter-content{
+    padding:35px;
+}
+
+.chapter-meta{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+.chapter h3{
+    color:var(--gold-light);
+    font-size:30px;
+    margin:12px 0;
+}
+
+.chapter p{
+    color:#aaa;
+    font-size:15px;
+    max-width:850px;
+}
+
+.chapter-button{
+    display:inline-block;
+    margin-top:25px;
+    padding:11px 23px;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.chapter-button:hover{
+    background:var(--gold);
+    color:#080808;
+}
+
+/* DETAILS */
+
+.chapter-details{
+    display:none;
+    margin-top:25px;
+    padding:25px;
+    background:#19160e;
+    border-left:3px solid var(--gold);
+}
+
+.chapter-details:target{
+    display:block;
+}
+
+.chapter-details h4{
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.chapter-details p{
+    color:#ccc;
+}
+
+.close-details{
+    display:inline-block;
+    margin-top:15px;
+    color:var(--gold);
+    text-decoration:none;
+    font-size:13px;
+}
+
+.timeline{
+    text-align:center;
+    padding:50px 20px;
+    margin-top:60px;
+    border:1px solid #3a321c;
+    background:radial-gradient(ellipse at center,#211a0b,#101010 75%);
+}
+
+.timeline h2{
+    color:var(--gold);
+    font-size:clamp(30px,6vw,55px);
+    letter-spacing:5px;
+}
+
+.timeline p{
+    color:#aaa;
+    margin-top:10px;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    border-top:1px solid var(--border);
+    color:#777;
+    font-size:13px;
+}
+
+[dir="rtl"] .chapter-details{
+    border-left:0;
+    border-right:3px solid var(--gold);
+}
+
+[dir="rtl"] .chapter-number{
+    left:auto;
+    right:20px;
+}
+
+@media(max-width:750px){
+
+    header{
+        padding:18px 5%;
+    }
+
+    .hero{
+        min-height:470px;
+    }
+
+    .chapter-image{
+        height:250px;
+    }
+
+    .chapter-content{
+        padding:23px;
+    }
+
+    .chapter h3{
+        font-size:24px;
+    }
+
+    .intro{
+        margin:35px 17px;
+        padding:25px;
+    }
+
+    .journey{
+        padding-left:17px;
+        padding-right:17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a href="index.html" class="logo">NABIL</a>
+
+<div class="languages">
+<button onclick="changeLanguage('en')">EN</button>
+<button onclick="changeLanguage('ar')">AR</button>
+<button onclick="changeLanguage('id')">ID</button>
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<span class="hero-label" id="heroLabel"></span>
+
+<h1 id="heroTitle"></h1>
+
+<p id="heroIntro"></p>
+
+<div class="hero-line"></div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<h2 id="introTitle"></h2>
+
+<p id="introText"></p>
+
+</section>
+
+<!-- JOURNEY -->
+
+<main class="journey">
+
+<div class="section-heading">
+
+<small id="journeyLabel"></small>
+
+<h2 id="journeyTitle"></h2>
+
+</div>
+
+<!-- 01 YEMEN -->
+
+<article class="chapter" id="yemen">
+
+<div class="chapter-image">
+
+<img src="images/story/yemen.jpg"
+alt="Yemen - The beginning of my journey">
+
+<span class="chapter-number">01 / YEMEN</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta1"></span>
+
+<h3 id="title1"></h3>
+
+<p id="desc1"></p>
+
+<a href="#details1" class="chapter-button" id="button1"></a>
+
+<div class="chapter-details" id="details1">
+
+<h4 id="detailTitle1"></h4>
+
+<p id="detail1"></p>
+
+<a href="#yemen" class="close-details" id="close1"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- 02 SAUDI ARABIA -->
+
+<article class="chapter" id="saudi">
+
+<div class="chapter-image">
+
+<img src="images/story/saudi.jpg"
+alt="Saudi Arabia">
+
+<span class="chapter-number">02 / SAUDI ARABIA</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta2"></span>
+
+<h3 id="title2"></h3>
+
+<p id="desc2"></p>
+
+<a href="#details2" class="chapter-button" id="button2"></a>
+
+<div class="chapter-details" id="details2">
+
+<h4 id="detailTitle2"></h4>
+
+<p id="detail2"></p>
+
+<a href="#saudi" class="close-details" id="close2"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- 03 AIRPORT -->
+
+<article class="chapter" id="airport">
+
+<div class="chapter-image">
+
+<img src="images/story/airport.jpg"
+alt="Airport departure">
+
+<span class="chapter-number">03 / DEPARTURE</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta3"></span>
+
+<h3 id="title3"></h3>
+
+<p id="desc3"></p>
+
+<a href="#details3" class="chapter-button" id="button3"></a>
+
+<div class="chapter-details" id="details3">
+
+<h4 id="detailTitle3"></h4>
+
+<p id="detail3"></p>
+
+<a href="#airport" class="close-details" id="close3"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- 04 QATAR -->
+
+<article class="chapter" id="qatar">
+
+<div class="chapter-image">
+
+<img src="images/story/qatar.jpg"
+alt="Qatar airport">
+
+<span class="chapter-number">04 / QATAR</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta4"></span>
+
+<h3 id="title4"></h3>
+
+<p id="desc4"></p>
+
+<a href="#details4" class="chapter-button" id="button4"></a>
+
+<div class="chapter-details" id="details4">
+
+<h4 id="detailTitle4"></h4>
+
+<p id="detail4"></p>
+
+<a href="#qatar" class="close-details" id="close4"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- 05 INDONESIA -->
+
+<article class="chapter" id="indonesia">
+
+<div class="chapter-image">
+
+<img src="images/story/indonesia.jpg"
+alt="Arrival in Indonesia">
+
+<span class="chapter-number">05 / INDONESIA</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta5"></span>
+
+<h3 id="title5"></h3>
+
+<p id="desc5"></p>
+
+<a href="#details5" class="chapter-button" id="button5"></a>
+
+<div class="chapter-details" id="details5">
+
+<h4 id="detailTitle5"></h4>
+
+<p id="detail5"></p>
+
+<a href="#indonesia" class="close-details" id="close5"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- 06 TODAY -->
+
+<article class="chapter" id="today">
+
+<div class="chapter-image">
+
+<img src="images/story/today.jpg"
+alt="My current life in Indonesia">
+
+<span class="chapter-number">06 / TODAY</span>
+
+</div>
+
+<div class="chapter-content">
+
+<span class="chapter-meta" id="meta6"></span>
+
+<h3 id="title6"></h3>
+
+<p id="desc6"></p>
+
+<a href="#details6" class="chapter-button" id="button6"></a>
+
+<div class="chapter-details" id="details6">
+
+<h4 id="detailTitle6"></h4>
+
+<p id="detail6"></p>
+
+<a href="#today" class="close-details" id="close6"></a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- ENDING -->
+
+<section class="timeline">
+
+<h2>18 → 19 → 20</h2>
+
+<p id="endingText"></p>
+
+</section>
+
+</main>
+
+<footer>
+
+© <span id="year"></span> NABIL. All Rights Reserved.
+
+</footer>
+
+<script>
+
+const translations = {
+
+en:{
+
+heroLabel:"MY PERSONAL STORY",
+heroTitle:'My Story <span>& Journey</span>',
+heroIntro:"Every place, every experience, and every step has become part of my story.",
+
+introTitle:"A Journey Beyond Borders",
+introText:"I left my home country at the age of 18. From Yemen to Saudi Arabia, then through Qatar to Indonesia. Today, at 20, I am continuing my journey, building my knowledge and working toward my future.",
+
+journeyLabel:"THE CHAPTERS OF MY LIFE",
+journeyTitle:"The Journey So Far",
+
+meta1:"AGE 18 · YEMEN",
+title1:"Where My Journey Began",
+desc1:"At the age of 18, I left my home country, Yemen, and began a new chapter of my life. I was ready to discover new places, experiences, and opportunities.",
+button1:"EXPLORE YEMEN →",
+detailTitle1:"The Beginning",
+detail1:"Yemen was where my journey started. Leaving my home country at 18 was an important turning point in my life. It was the beginning of a journey beyond the familiar.",
+close1:"Close chapter",
+
+meta2:"AGE 19 · APPROXIMATELY ONE YEAR",
+title2:"One Year in Saudi Arabia",
+desc2:"After leaving Yemen, I traveled to Saudi Arabia, where I spent approximately one year. It was a new experience and an important stage before my next journey.",
+button2:"EXPLORE SAUDI ARABIA →",
+detailTitle2:"My Time in Saudi Arabia",
+detail2:"Saudi Arabia was my first destination after leaving Yemen. I spent around one year there before continuing my journey toward Indonesia.",
+close2:"Close chapter",
+
+meta3:"THE NEXT DEPARTURE",
+title3:"The Airport — Moving Forward",
+desc3:"After my time in Saudi Arabia, I went to the airport to continue my international journey. A new destination was waiting for me.",
+button3:"EXPLORE THE AIRPORT →",
+detailTitle3:"A New Departure",
+detail3:"The airport marked another important stage of my journey. It was the transition from my time in Saudi Arabia to the next destination.",
+close3:"Close chapter",
+
+meta4:"TRANSIT · QATAR",
+title4:"Qatar — A Stop Along the Way",
+desc4:"On my way to Indonesia, I traveled through Qatar. It was an important transit stop on my international journey.",
+button4:"EXPLORE QATAR →",
+detailTitle4:"My Stop in Qatar",
+detail4:"Qatar was part of the route that took me toward Indonesia. From there, I continued my journey to my new destination.",
+close4:"Close chapter",
+
+meta5:"A NEW COUNTRY · INDONESIA",
+title5:"Finally, Indonesia",
+desc5:"After traveling through Qatar, I finally arrived in Indonesia. A new country, a different culture, a new language, and a new chapter of life.",
+button5:"EXPLORE INDONESIA →",
+detailTitle5:"My Arrival",
+detail5:"Arriving in Indonesia marked the beginning of a completely new experience. I started adapting to a different environment and preparing for a new stage of education and personal growth.",
+close5:"Close chapter",
+
+meta6:"AGE 20 · SURAKARTA",
+title6:"My Life Today",
+desc6:"Today, at the age of 20, I live in Indonesia and study Information Systems at Universitas Duta Bangsa in Surakarta.",
+button6:"EXPLORE MY LIFE TODAY →",
+detailTitle6:"Where I Am Now",
+detail6:"I continue learning about technology, programming, information systems, and cybersecurity. I am developing my skills and taking steps toward my future ambitions.",
+close6:"Close chapter",
+
+endingText:"Three ages. Different places. One continuous journey."
+
+},
+
+ar:{
+
+heroLabel:"قصتي الشخصية",
+heroTitle:'قصتي <span>ورحلتي</span>',
+heroIntro:"كل مكان، وكل تجربة، وكل خطوة أصبحت جزءاً من قصتي.",
+
+introTitle:"رحلة تتجاوز الحدود",
+introText:"غادرت وطني اليمن في عمر الثامنة عشرة. ومن اليمن إلى السعودية، ثم عبر قطر إلى إندونيسيا. واليوم، في عمر العشرين، أواصل رحلتي وأبني معرفتي وأعمل من أجل مستقبلي.",
+
+journeyLabel:"فصول من حياتي",
+journeyTitle:"رحلتي حتى اليوم",
+
+meta1:"عمر 18 سنة · اليمن",
+title1:"من هنا بدأت رحلتي",
+desc1:"في عمر الثامنة عشرة، غادرت وطني اليمن وبدأت فصلاً جديداً من حياتي. كنت مستعداً لاكتشاف أماكن وتجارب وفرص جديدة.",
+button1:"استكشف اليمن ←",
+detailTitle1:"البداية",
+detail1:"اليمن هو المكان الذي بدأت فيه قصتي. كانت مغادرة وطني في عمر الثامنة عشرة نقطة تحول مهمة في حياتي، وبداية رحلة خارج حدود المألوف.",
+close1:"إغلاق الفصل",
+
+meta2:"عمر 19 سنة · حوالي سنة",
+title2:"سنة في المملكة العربية السعودية",
+desc2:"بعد مغادرتي اليمن، سافرت إلى المملكة العربية السعودية، حيث قضيت حوالي سنة. كانت تجربة جديدة ومرحلة مهمة قبل رحلتي التالية.",
+button2:"استكشف السعودية ←",
+detailTitle2:"فترتي في السعودية",
+detail2:"كانت المملكة العربية السعودية أول وجهة لي بعد مغادرة اليمن. قضيت فيها حوالي سنة قبل مواصلة رحلتي باتجاه إندونيسيا.",
+close2:"إغلاق الفصل",
+
+meta3:"المغادرة التالية",
+title3:"المطار — مواصلة الرحلة",
+desc3:"بعد انتهاء فترتي في السعودية، توجهت إلى المطار لمواصلة رحلتي الدولية. كانت وجهة جديدة تنتظرني.",
+button3:"استكشف المطار ←",
+detailTitle3:"مغادرة جديدة",
+detail3:"كان المطار محطة مهمة أخرى في رحلتي، ونقطة الانتقال من فترة إقامتي في السعودية إلى وجهتي التالية.",
+close3:"إغلاق الفصل",
+
+meta4:"محطة عبور · قطر",
+title4:"قطر — محطة في الطريق",
+desc4:"في طريقي إلى إندونيسيا، مررت عبر قطر. كانت محطة عبور مهمة ضمن رحلتي الدولية.",
+button4:"استكشف قطر ←",
+detailTitle4:"محطتي في قطر",
+detail4:"كانت قطر جزءاً من الطريق الذي أخذني باتجاه إندونيسيا، ومنها واصلت رحلتي إلى وجهتي الجديدة.",
+close4:"إغلاق الفصل",
+
+meta5:"بلد جديد · إندونيسيا",
+title5:"أخيراً، إندونيسيا",
+desc5:"بعد السفر عبر قطر، وصلت أخيراً إلى إندونيسيا. بلد جديد، وثقافة مختلفة، ولغة جديدة، وفصل جديد من حياتي.",
+button5:"استكشف إندونيسيا ←",
+detailTitle5:"لحظة الوصول",
+detail5:"كان وصولي إلى إندونيسيا بداية تجربة مختلفة تماماً. بدأت التأقلم مع بيئة جديدة والاستعداد لمرحلة جديدة من التعليم والتطور الشخصي.",
+close5:"إغلاق الفصل",
+
+meta6:"عمر 20 سنة · سوراكارتا",
+title6:"حياتي اليوم",
+desc6:"اليوم، في عمر العشرين، أعيش في إندونيسيا وأدرس نظم المعلومات في جامعة Universitas Duta Bangsa بمدينة سوراكارتا.",
+button6:"استكشف حياتي اليوم ←",
+detailTitle6:"أين أنا الآن؟",
+detail6:"أواصل التعلم في مجالات التكنولوجيا والبرمجة ونظم المعلومات والأمن السيبراني. أعمل على تطوير مهاراتي واتخاذ خطوات نحو طموحاتي المستقبلية.",
+close6:"إغلاق الفصل",
+
+endingText:"ثلاث مراحل عمرية. أماكن مختلفة. رحلة واحدة مستمرة."
+
+},
+
+id:{
+
+heroLabel:"KISAH PRIBADI SAYA",
+heroTitle:'Kisah <span>dan Perjalanan Saya</span>',
+heroIntro:"Setiap tempat, pengalaman, dan langkah telah menjadi bagian dari kisah saya.",
+
+introTitle:"Perjalanan Melampaui Batas",
+introText:"Saya meninggalkan negara asal saya, Yaman, pada usia 18 tahun. Dari Yaman ke Arab Saudi, kemudian melalui Qatar menuju Indonesia. Hari ini, pada usia 20 tahun, saya terus melanjutkan perjalanan dan membangun masa depan.",
+
+journeyLabel:"BABAK KEHIDUPAN SAYA",
+journeyTitle:"Perjalanan Saya Sejauh Ini",
+
+meta1:"USIA 18 TAHUN · YAMAN",
+title1:"Awal Perjalanan Saya",
+desc1:"Pada usia 18 tahun, saya meninggalkan negara asal saya, Yaman, dan memulai babak baru dalam hidup.",
+button1:"JELAJAHI YAMAN →",
+detailTitle1:"Awal Kisah",
+detail1:"Yaman adalah tempat perjalanan saya dimulai. Meninggalkan negara asal pada usia 18 tahun merupakan titik penting dalam kehidupan saya.",
+close1:"Tutup bagian",
+
+meta2:"USIA 19 TAHUN · SEKITAR SATU TAHUN",
+title2:"Satu Tahun di Arab Saudi",
+desc2:"Setelah meninggalkan Yaman, saya pergi ke Arab Saudi dan tinggal di sana selama sekitar satu tahun.",
+button2:"JELAJAHI ARAB SAUDI →",
+detailTitle2:"Waktu Saya di Arab Saudi",
+detail2:"Arab Saudi merupakan tujuan pertama saya setelah meninggalkan Yaman. Saya menghabiskan sekitar satu tahun di sana sebelum melanjutkan perjalanan ke Indonesia.",
+close2:"Tutup bagian",
+
+meta3:"KEBERANGKATAN BERIKUTNYA",
+title3:"Bandara — Melanjutkan Perjalanan",
+desc3:"Setelah masa tinggal saya di Arab Saudi, saya pergi ke bandara untuk melanjutkan perjalanan internasional.",
+button3:"JELAJAHI BANDARA →",
+detailTitle3:"Keberangkatan Baru",
+detail3:"Bandara menjadi bagian penting dalam perjalanan saya menuju tujuan berikutnya.",
+close3:"Tutup bagian",
+
+meta4:"TRANSIT · QATAR",
+title4:"Qatar — Persinggahan",
+desc4:"Dalam perjalanan menuju Indonesia, saya melewati Qatar sebagai tempat transit.",
+button4:"JELAJAHI QATAR →",
+detailTitle4:"Persinggahan di Qatar",
+detail4:"Qatar menjadi bagian dari rute perjalanan saya menuju Indonesia.",
+close4:"Tutup bagian",
+
+meta5:"NEGARA BARU · INDONESIA",
+title5:"Akhirnya, Indonesia",
+desc5:"Setelah melalui Qatar, akhirnya saya tiba di Indonesia. Negara baru, budaya berbeda, dan babak kehidupan yang baru.",
+button5:"JELAJAHI INDONESIA →",
+detailTitle5:"Kedatangan Saya",
+detail5:"Kedatangan di Indonesia menjadi awal pengalaman baru dan proses beradaptasi dengan lingkungan yang berbeda.",
+close5:"Tutup bagian",
+
+meta6:"USIA 20 TAHUN · SURAKARTA",
+title6:"Kehidupan Saya Saat Ini",
+desc6:"Hari ini, pada usia 20 tahun, saya tinggal di Indonesia dan belajar Sistem Informasi di Universitas Duta Bangsa, Surakarta.",
+button6:"JELAJAHI KEHIDUPAN SAYA →",
+detailTitle6:"Di Mana Saya Sekarang?",
+detail6:"Saya terus belajar tentang teknologi, pemrograman, sistem informasi, dan keamanan siber sambil mengembangkan keterampilan untuk masa depan.",
+close6:"Tutup bagian",
+
+endingText:"Tiga usia. Tempat yang berbeda. Satu perjalanan yang berlanjut."
+
+}
+
+};
+
+function changeLanguage(language){
+
+const t=translations[language];
+
+document.documentElement.lang=language;
+
+document.documentElement.dir=
+language==="ar"?"rtl":"ltr";
+
+Object.keys(t).forEach(key=>{
+
+const element=document.getElementById(key);
+
+if(element){
+element.innerHTML=t[key];
+}
+
+});
+
+document.querySelectorAll(".languages button")
+.forEach(button=>{
+
+button.classList.toggle(
+"active",
+button.textContent.toLowerCase()===language
+);
+
+});
+
+localStorage.setItem("nabil-language",language);
+
+}
+
+document.getElementById("year").textContent=
+new Date().getFullYear();
+
+const savedLanguage=
+localStorage.getItem("nabil-language");
+
+changeLanguage(
+savedLanguage && translations[savedLanguage]
+?savedLanguage:"en"
+);
+
+</script>
+
+</body>
+</html>

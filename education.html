@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>My Educational Journey | NABIL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #e8e3d8;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.9;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212,175,55,.2);
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+
+        .languages {
+            display: flex;
+            gap: 8px;
+        }
+
+        .languages button {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid #51421e;
+            padding: 8px 13px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .languages button:hover,
+        .languages button.active {
+            background: #d4af37;
+            color: #080808;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 75px;
+            background:
+                radial-gradient(ellipse at top, rgba(170,125,25,.16), transparent 65%);
+        }
+
+        .eyebrow {
+            color: #d4af37;
+            letter-spacing: 5px;
+            font: 12px Arial, sans-serif;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #e5c76b;
+            font-size: clamp(35px, 6vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 22px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 17px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 2px;
+            background: #d4af37;
+            margin: 35px auto;
+        }
+
+        .story {
+            max-width: 850px;
+            width: 88%;
+            margin: 0 auto 100px;
+        }
+
+        .chapter {
+            margin-bottom: 55px;
+        }
+
+        .chapter h2 {
+            color: #d4af37;
+            font-size: 27px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .chapter p {
+            color: #c4c0b7;
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .quote {
+            border-left: 2px solid #d4af37;
+            padding: 20px 25px;
+            margin: 45px 0;
+            color: #e5c76b;
+            font-size: 21px;
+            font-style: italic;
+            background: rgba(212,175,55,.045);
+        }
+
+        body[dir="rtl"] .quote {
+            border-left: none;
+            border-right: 2px solid #d4af37;
+        }
+
+        body[dir="rtl"] .chapter p {
+            text-align: right;
+        }
+
+        .back {
+            text-align: center;
+            padding: 0 20px 80px;
+        }
+
+        .back a {
+            display: inline-block;
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            padding: 13px 30px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .back a:hover {
+            background: #d4af37;
+            color: #080808;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            border-top: 1px solid rgba(212,175,55,.2);
+            font: 12px Arial, sans-serif;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width:600px) {
+            .hero {
+                padding-top: 70px;
+            }
+
+            .chapter p {
+                font-size: 16px;
+            }
+
+            .chapter h2 {
+                font-size: 23px;
+            }
+
+            .topbar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo">NABIL</a>
+
+        <div class="languages">
+            <button class="active" data-lang="en" onclick="changeLanguage('en')">EN</button>
+            <button data-lang="ar" onclick="changeLanguage('ar')">AR</button>
+            <button data-lang="id" onclick="changeLanguage('id')">ID</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="eyebrow" data-i18n="eyebrow">MY STORY • MY GROWTH</div>
+        <h1 data-i18n="title">Beyond the Classroom</h1>
+        <p class="subtitle" data-i18n="subtitle">
+            My Educational Journey — A story of curiosity, discovery, and continuous growth.
+        </p>
+        <div class="gold-line"></div>
+    </section>
+
+    <main class="story" id="story"></main>
+
+    <div class="back">
+        <a href="index.html" data-i18n="back">BACK TO MY WORLD</a>
+    </div>
+
+    <footer>
+        © <span id="year"></span> NABIL. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        const stories = {
+
+            en: {
+                eyebrow: "MY STORY • MY GROWTH",
+                title: "Beyond the Classroom",
+                subtitle: "My Educational Journey — A story of curiosity, discovery, and continuous growth.",
+                back: "BACK TO MY WORLD",
+
+                chapters: [
+                    {
+                        title: "Every Journey Has a Beginning",
+                        paragraphs: [
+                            "Every journey begins somewhere. Mine began in Yemen, where I spent the early years of my life learning, growing, and discovering the world around me. At that time, I could not know exactly where life would take me. I did not have every step of my future planned, but I carried something important with me: the desire to learn, to understand more, and to become someone capable of creating a better future.",
+                            "As I continued my education, I gradually realized that learning was more than completing school assignments or attending classes. It was a way of discovering new possibilities. Every new subject introduced me to another perspective, and every question encouraged me to look a little deeper.",
+                            "I began to understand that education is not only about what we know today. It is also about what we are willing to discover tomorrow. That idea became an important part of the way I look at my life and my future."
+                        ]
+                    },
+                    {
+                        title: "Discovering My Interest in Technology",
+                        paragraphs: [
+                            "Over time, my curiosity started leading me toward technology. I became interested in the digital world and the many things happening behind the screens we use every day. Computers, networks, software, and information systems were no longer just tools. They became subjects I wanted to understand.",
+                            "I started asking myself questions. How do computers communicate? How do applications work? How is information stored and protected? How can technology help people solve problems that once seemed difficult?",
+                            "The more I thought about these questions, the more I realized that technology was a field in which I wanted to grow. I did not want to remain only a user of technology. I wanted to understand how it works, develop the ability to build with it, and perhaps one day create solutions that could be useful to others.",
+                            "This curiosity gradually shaped the direction of my educational interests and encouraged me to explore different areas of computing."
+                        ]
+                    },
+                    {
+                        title: "My First Steps into Cybersecurity",
+                        paragraphs: [
+                            "One of the first directions I explored more seriously was cybersecurity. In Yemen, I spent a period studying this field and discovering the importance of protecting digital information and systems.",
+                            "Cybersecurity introduced me to a different way of thinking about technology. It showed me that behind every digital service there are questions of trust, safety, responsibility, and protection. As our world becomes more connected, keeping information secure becomes increasingly important.",
+                            "Although this was only an early step in my learning journey, it helped me recognize how broad the technology field really is. It also taught me that becoming knowledgeable in any technical area takes time. It requires patience, practice, and the willingness to keep learning even when a subject feels difficult.",
+                            "I began to see my education as a continuing process rather than a fixed path. There would always be another concept to understand, another skill to practice, and another opportunity to improve."
+                        ]
+                    },
+                    {
+                        title: "A New Chapter in Indonesia",
+                        paragraphs: [
+                            "Life eventually brought me into a new chapter far from where my journey began. I moved from Yemen to Indonesia to continue my education and explore new opportunities.",
+                            "Moving to another country is more than changing a place on a map. It means entering a different environment, encountering a new culture, communicating in different languages, and learning how to adapt. It also means becoming more responsible for your own decisions and daily life.",
+                            "Indonesia became a place where my education continued, but it also became a place where I could learn outside the classroom. Every new experience offered another lesson: how to communicate, how to understand people with different backgrounds, and how to become more independent.",
+                            "I began studying Information Systems at Universitas Duta Bangsa in Surakarta. This was an important step because it introduced me to a broader understanding of how technology connects with people, organizations, and everyday life."
+                        ]
+                    },
+                    {
+                        title: "Understanding Information Systems",
+                        paragraphs: [
+                            "Studying Information Systems has helped me look at technology from more than one perspective. It is not only about computers or programming. It is also about understanding problems, analyzing needs, managing information, and designing systems that can help people and organizations work more effectively.",
+                            "Through my studies, I have been introduced to subjects such as programming, databases, computer networks, and systems analysis. Each subject contributes a different part of the picture.",
+                            "Programming teaches me how to translate ideas and instructions into something a computer can execute. Databases show me how information can be organized, stored, and managed. Computer networks help me understand how devices communicate and how connected systems operate.",
+                            "Systems analysis encourages me to think carefully before creating a solution. It teaches me to understand the problem, consider the needs of users, and think about how a system should work. Together, these subjects are helping me build a foundation for a future in technology."
+                        ]
+                    },
+                    {
+                        title: "Learning Beyond University",
+                        paragraphs: [
+                            "I believe that education does not end when a lecture finishes. University gives me important foundations, but personal learning and practical experience are also essential.",
+                            "When I study programming, I want to practice by writing code and building small applications. When I learn about databases, I want to create them, work with information, and understand how data is managed in real situations. When I explore cybersecurity, I want to understand the principles behind digital protection and develop my knowledge responsibly.",
+                            "I am also interested in artificial intelligence and the ways it may change how people work, communicate, and solve problems. I know these areas require serious study, so I see them as part of a long-term learning journey rather than something I can master overnight.",
+                            "Alongside technical knowledge, I want to continue improving my English and Indonesian. Communication allows us to exchange ideas, work with people from different backgrounds, and participate in a wider world of learning."
+                        ]
+                    },
+                    {
+                        title: "Turning Knowledge into Something Meaningful",
+                        paragraphs: [
+                            "One of my ambitions is to connect what I learn with practical projects. I want to move beyond simply reading about ideas and begin turning them into things that can be tested, improved, and used.",
+                            "Working on personal projects gives me a chance to experiment, make mistakes, solve problems, and understand how different technologies fit together. It also helps me discover which areas I enjoy most and where I need to improve.",
+                            "I hope to develop stronger skills in software development, information systems, cybersecurity, and artificial intelligence. In the future, I would like to use this knowledge to create useful digital solutions and contribute to projects that have real value.",
+                            "I know that this takes time. There will be challenges, unfamiliar subjects, and moments when progress feels slow. But I believe that consistent effort and curiosity can take a person much further than waiting for the perfect moment to begin."
+                        ]
+                    },
+                    {
+                        title: "The Journey Is Still Continuing",
+                        paragraphs: [
+                            "When I look at my journey so far, I do not see a finished story. I see a process that is still developing. From my beginnings in Yemen to my educational life in Indonesia, every stage has added something to the person I am becoming.",
+                            "I am still a learner. There are many subjects I have not mastered, many skills I want to develop, and many experiences waiting for me. I do not consider that a weakness. I see it as a reminder that there is always room to grow.",
+                            "My goal is not simply to complete academic requirements or collect certificates. I want to build real understanding, develop practical abilities, and become someone who can turn knowledge into meaningful work.",
+                            "I hope to continue my education, explore new fields, build useful projects, and eventually establish something of my own in technology and business. The future is not completely written, and that is what makes the journey exciting.",
+                            "For me, education is not a destination that we reach one day. It is a journey that continues for as long as we remain curious, determined, and willing to grow."
+                        ]
+                    }
+                ],
+
+                quote: "I am not learning only to know more. I am learning to become capable of doing more."
+            },
+
+            ar: {
+                eyebrow: "قصتي • تطوري",
+                title: "ما وراء حدود الفصل الدراسي",
+                subtitle: "رحلتي التعليمية — قصة الفضول والاكتشاف والتطور المستمر.",
+                back: "العودة إلى عالمي",
+
+                chapters: [
+                    {
+                        title: "لكل رحلة بداية",
+                        paragraphs: [
+                            "كل رحلة تبدأ من مكان ما. بدأت رحلتي في اليمن، حيث قضيت السنوات الأولى من حياتي أتعلم وأنمو وأكتشف العالم من حولي. في ذلك الوقت لم أكن أعرف إلى أين ستأخذني الحياة بالتحديد. لم تكن جميع خطوات مستقبلي واضحة أمامي، لكن كان لدي شيء مهم: الرغبة في التعلم، وفهم المزيد، وأن أصبح شخصاً قادراً على بناء مستقبل أفضل.",
+                            "مع استمرار دراستي، بدأت أدرك تدريجياً أن التعلم لا يقتصر على إنجاز الواجبات أو حضور المحاضرات. إنه وسيلة لاكتشاف إمكانيات جديدة. كل مادة جديدة كانت تمنحني منظوراً مختلفاً، وكل سؤال كان يشجعني على البحث والتعمق أكثر.",
+                            "بدأت أفهم أن التعليم لا يتعلق فقط بما نعرفه اليوم، بل أيضاً بما نرغب في اكتشافه غداً. وأصبحت هذه الفكرة جزءاً مهماً من نظرتي إلى حياتي ومستقبلي."
+                        ]
+                    },
+                    {
+                        title: "اكتشاف اهتمامي بالتكنولوجيا",
+                        paragraphs: [
+                            "مع مرور الوقت، بدأ فضولي يقودني نحو عالم التكنولوجيا. أصبحت مهتماً بالعالم الرقمي وبالأشياء الكثيرة التي تحدث خلف الشاشات التي نستخدمها كل يوم. لم تعد أجهزة الكمبيوتر والشبكات والبرمجيات وأنظمة المعلومات مجرد أدوات بالنسبة إليّ، بل أصبحت مجالات أرغب في فهمها.",
+                            "بدأت أطرح على نفسي أسئلة كثيرة: كيف تتواصل أجهزة الكمبيوتر؟ كيف تعمل التطبيقات؟ كيف تُخزّن المعلومات وتحمي؟ وكيف يمكن للتكنولوجيا أن تساعد الناس على حل مشكلات كانت تبدو صعبة؟",
+                            "كلما فكرت في هذه الأسئلة، أدركت أكثر أن التكنولوجيا مجال أريد أن أتطور فيه. لم أكن أريد أن أكون مجرد مستخدم للتكنولوجيا، بل أردت أن أفهم طريقة عملها، وأن أكتسب القدرة على بناء أشياء باستخدامها، وربما أن أبتكر يوماً حلولاً يستفيد منها الآخرون.",
+                            "وهكذا بدأ هذا الفضول يرسم تدريجياً اتجاه اهتماماتي التعليمية ويشجعني على استكشاف مجالات مختلفة في عالم الحوسبة."
+                        ]
+                    },
+                    {
+                        title: "خطواتي الأولى في الأمن السيبراني",
+                        paragraphs: [
+                            "كان الأمن السيبراني أحد أول المجالات التي بدأت استكشافها بجدية أكبر. في اليمن، قضيت فترة في دراسة هذا المجال والتعرف على أهمية حماية المعلومات والأنظمة الرقمية.",
+                            "عرّفني الأمن السيبراني على طريقة مختلفة للتفكير في التكنولوجيا. فقد جعلني أدرك أن وراء كل خدمة رقمية مسائل تتعلق بالثقة والسلامة والمسؤولية والحماية. ومع ازدياد ارتباط العالم رقمياً، تزداد أهمية الحفاظ على أمن المعلومات.",
+                            "على الرغم من أن هذه كانت خطوة مبكرة فقط في رحلتي التعليمية، فإنها ساعدتني على إدراك مدى اتساع عالم التكنولوجيا. كما علمتني أن اكتساب المعرفة في أي مجال تقني يحتاج إلى الوقت والصبر والتدريب والاستمرار في التعلم حتى عندما يكون الموضوع صعباً.",
+                            "بدأت أنظر إلى تعليمي باعتباره عملية مستمرة، وليست طريقاً محدوداً. فسيكون هناك دائماً مفهوم جديد أحتاج إلى فهمه، ومهارة أحتاج إلى التدرب عليها، وفرصة جديدة للتطور."
+                        ]
+                    },
+                    {
+                        title: "فصل جديد في إندونيسيا",
+                        paragraphs: [
+                            "جاءت الحياة في النهاية بفصل جديد في رحلتي، بعيداً عن المكان الذي بدأت منه. انتقلت من اليمن إلى إندونيسيا لمواصلة تعليمي واستكشاف فرص جديدة.",
+                            "الانتقال إلى بلد آخر لا يعني مجرد تغيير المكان على الخريطة، بل يعني دخول بيئة مختلفة، والتعرف على ثقافة جديدة، والتواصل بلغات مختلفة، وتعلم كيفية التكيف. كما يعني تحمل مسؤولية أكبر تجاه قراراتك وحياتك اليومية.",
+                            "أصبحت إندونيسيا مكاناً أواصل فيه تعليمي، لكنها أيضاً مكان أتعلم فيه خارج حدود الفصل الدراسي. كل تجربة جديدة تحمل درساً مختلفاً: كيف أتواصل مع الآخرين، وكيف أفهم أشخاصاً من خلفيات متنوعة، وكيف أصبح أكثر اعتماداً على نفسي.",
+                            "بدأت دراسة تخصص نظم المعلومات في جامعة دوتا بانغسا بمدينة سوراكارتا. وكانت هذه خطوة مهمة لأنها فتحت أمامي فهماً أوسع للعلاقة بين التكنولوجيا والناس والمؤسسات والحياة اليومية."
+                        ]
+                    },
+                    {
+                        title: "فهم تخصص نظم المعلومات",
+                        paragraphs: [
+                            "ساعدتني دراسة نظم المعلومات على النظر إلى التكنولوجيا من أكثر من زاوية. فهذا التخصص لا يتعلق بأجهزة الكمبيوتر أو البرمجة فقط، بل يتعلق أيضاً بفهم المشكلات وتحليل الاحتياجات وإدارة المعلومات وتصميم الأنظمة التي تساعد الأفراد والمؤسسات على العمل بصورة أفضل.",
+                            "من خلال دراستي، بدأت أتعرف على مواد مثل البرمجة وقواعد البيانات وشبكات الكمبيوتر وتحليل الأنظمة. وكل مادة تضيف جزءاً مختلفاً إلى الصورة الكاملة.",
+                            "تعلمّني البرمجة كيف أحوّل الأفكار والتعليمات إلى أوامر يستطيع الكمبيوتر تنفيذها. وتعرّفني قواعد البيانات على كيفية تنظيم المعلومات وتخزينها وإدارتها. أما شبكات الكمبيوتر فتساعدني على فهم كيفية تواصل الأجهزة وعمل الأنظمة المتصلة.",
+                            "ويشجعني تحليل الأنظمة على التفكير بعناية قبل إنشاء أي حل. فهو يعلمني فهم المشكلة، والنظر إلى احتياجات المستخدمين، والتفكير في الطريقة التي ينبغي أن يعمل بها النظام. وتساعدني هذه المواد مجتمعة على بناء أساس لمستقبلي في مجال التكنولوجيا."
+                        ]
+                    },
+                    {
+                        title: "التعلم خارج الجامعة",
+                        paragraphs: [
+                            "أؤمن أن التعليم لا ينتهي بمجرد انتهاء المحاضرة. فالجامعة تمنحني أساساً مهماً، لكن التعلم الشخصي والخبرة العملية عنصران أساسيان أيضاً.",
+                            "عندما أدرس البرمجة، أريد أن أتدرب على كتابة الأكواد وبناء تطبيقات صغيرة. وعندما أتعلم قواعد البيانات، أريد أن أنشئها وأتعامل مع المعلومات وأفهم كيفية إدارة البيانات في مواقف عملية. وعندما أستكشف الأمن السيبراني، أريد أن أفهم مبادئ الحماية الرقمية وأطور معرفتي بطريقة مسؤولة.",
+                            "كما أهتم بالذكاء الاصطناعي والطرق التي يمكن أن يغير بها أساليب العمل والتواصل وحل المشكلات. وأعرف أن هذه المجالات تحتاج إلى دراسة جادة، لذلك أراها جزءاً من رحلة تعلم طويلة، وليست أشياء يمكن إتقانها بين ليلة وضحاها.",
+                            "وبجانب المعرفة التقنية، أريد مواصلة تحسين لغتي الإنجليزية والإندونيسية. فالتواصل يساعدنا على تبادل الأفكار والعمل مع أشخاص من خلفيات مختلفة والمشاركة في عالم أوسع من المعرفة."
+                        ]
+                    },
+                    {
+                        title: "تحويل المعرفة إلى شيء له قيمة",
+                        paragraphs: [
+                            "من طموحاتي أن أربط ما أتعلمه بالمشاريع العملية. أريد أن أتجاوز مجرد القراءة عن الأفكار، وأن أبدأ بتحويلها إلى أشياء يمكن تجربتها وتطويرها والاستفادة منها.",
+                            "تمنحني المشاريع الشخصية فرصة للتجربة وارتكاب الأخطاء وحل المشكلات وفهم كيفية ارتباط التقنيات المختلفة ببعضها. كما تساعدني على اكتشاف المجالات التي أستمتع بها أكثر، ومعرفة المهارات التي ما زلت بحاجة إلى تطويرها.",
+                            "أتطلع إلى بناء مهارات أقوى في تطوير البرمجيات ونظم المعلومات والأمن السيبراني والذكاء الاصطناعي. وفي المستقبل، أود استخدام هذه المعرفة لإنشاء حلول رقمية مفيدة والمساهمة في مشاريع لها قيمة حقيقية.",
+                            "أعرف أن ذلك يحتاج إلى الوقت. ستكون هناك تحديات ومواد غير مألوفة وأوقات أشعر فيها أن التقدم بطيء. لكنني أؤمن أن الاستمرار في العمل والفضول يمكن أن يقودا الإنسان بعيداً، أكثر من انتظار اللحظة المثالية للبدء."
+                        ]
+                    },
+                    {
+                        title: "الرحلة ما زالت مستمرة",
+                        paragraphs: [
+                            "عندما أنظر إلى رحلتي حتى الآن، لا أرى قصة انتهت، بل أرى مسيرة ما زالت تتطور. فمن بداياتي في اليمن إلى حياتي التعليمية في إندونيسيا، أضافت كل مرحلة شيئاً إلى الشخص الذي أعمل على أن أصبحه.",
+                            "ما زلت في مرحلة التعلم. هناك الكثير من المواد التي لم أتقنها بعد، والمهارات التي أريد تطويرها، والتجارب التي تنتظرني. ولا أعتبر ذلك ضعفاً، بل أراه تذكيراً بأن هناك دائماً مساحة للنمو والتطور.",
+                            "هدفي ليس مجرد إكمال المتطلبات الدراسية أو جمع الشهادات. أريد بناء معرفة حقيقية، وتطوير قدرات عملية، وأن أصبح شخصاً يستطيع تحويل المعرفة إلى عمل له معنى وقيمة.",
+                            "أتمنى أن أواصل تعليمي، وأستكشف مجالات جديدة، وأبني مشاريع مفيدة، وأن أؤسس في المستقبل شيئاً خاصاً بي في عالم التكنولوجيا والأعمال. لم تُكتب تفاصيل المستقبل بالكامل بعد، وهذا ما يجعل الرحلة ممتعة.",
+                            "بالنسبة إليّ، التعليم ليس وجهة نصل إليها في يوم من الأيام، بل رحلة تستمر ما دمنا نحتفظ بفضولنا وإصرارنا واستعدادنا للنمو."
+                        ]
+                    }
+                ],
+
+                quote: "أنا لا أتعلم لكي أعرف المزيد فقط، بل أتعلم لكي أصبح قادراً على إنجاز المزيد."
+            },
+
+            id: {
+                eyebrow: "CERITA SAYA • PERKEMBANGAN SAYA",
+                title: "Lebih dari Sekadar Ruang Kelas",
+                subtitle: "Perjalanan Pendidikan Saya — Sebuah kisah tentang rasa ingin tahu, penemuan, dan perkembangan tanpa henti.",
+                back: "KEMBALI KE DUNIA SAYA",
+
+                chapters: [
+                    {
+                        title: "Setiap Perjalanan Memiliki Awal",
+                        paragraphs: [
+                            "Setiap perjalanan dimulai dari suatu tempat. Perjalanan saya dimulai di Yaman, tempat saya menghabiskan tahun-tahun awal kehidupan untuk belajar, berkembang, dan mengenal dunia di sekitar saya. Saat itu, saya belum mengetahui secara pasti ke mana kehidupan akan membawa saya. Saya belum memiliki semua rencana masa depan, tetapi saya memiliki satu hal penting: keinginan untuk belajar, memahami lebih banyak, dan menjadi seseorang yang mampu membangun masa depan yang lebih baik.",
+                            "Seiring berjalannya pendidikan, saya mulai menyadari bahwa belajar bukan hanya tentang menyelesaikan tugas sekolah atau menghadiri kelas. Belajar adalah cara untuk menemukan berbagai kemungkinan baru. Setiap pelajaran memberikan sudut pandang yang berbeda, dan setiap pertanyaan mendorong saya untuk mencari tahu lebih dalam.",
+                            "Saya mulai memahami bahwa pendidikan bukan hanya tentang apa yang kita ketahui hari ini, tetapi juga tentang apa yang ingin kita temukan esok hari. Pemikiran tersebut menjadi bagian penting dari cara saya memandang kehidupan dan masa depan."
+                        ]
+                    },
+                    {
+                        title: "Menemukan Ketertarikan pada Teknologi",
+                        paragraphs: [
+                            "Seiring waktu, rasa ingin tahu saya mulai membawa saya ke dunia teknologi. Saya semakin tertarik pada dunia digital dan berbagai hal yang terjadi di balik layar yang kita gunakan setiap hari. Komputer, jaringan, perangkat lunak, dan sistem informasi bukan lagi sekadar alat bagi saya. Semuanya menjadi bidang yang ingin saya pahami.",
+                            "Saya mulai mengajukan banyak pertanyaan kepada diri sendiri. Bagaimana komputer saling berkomunikasi? Bagaimana aplikasi bekerja? Bagaimana informasi disimpan dan dilindungi? Bagaimana teknologi dapat membantu manusia menyelesaikan masalah?",
+                            "Semakin saya memikirkan pertanyaan-pertanyaan tersebut, semakin saya menyadari bahwa teknologi adalah bidang yang ingin saya kembangkan. Saya tidak ingin hanya menjadi pengguna teknologi. Saya ingin memahami cara kerjanya, memiliki kemampuan untuk membangun sesuatu dengannya, dan mungkin suatu hari menciptakan solusi yang bermanfaat bagi orang lain.",
+                            "Rasa ingin tahu ini secara bertahap membentuk arah minat pendidikan saya dan mendorong saya untuk menjelajahi berbagai bidang komputasi."
+                        ]
+                    },
+                    {
+                        title: "Langkah Pertama Mengenal Cybersecurity",
+                        paragraphs: [
+                            "Salah satu bidang pertama yang saya pelajari dengan lebih serius adalah cybersecurity atau keamanan siber. Di Yaman, saya menghabiskan waktu untuk mempelajari bidang ini dan mengenal pentingnya melindungi informasi serta sistem digital.",
+                            "Cybersecurity memperkenalkan saya pada cara pandang yang berbeda terhadap teknologi. Saya mulai memahami bahwa di balik setiap layanan digital terdapat hal-hal penting seperti kepercayaan, keamanan, tanggung jawab, dan perlindungan. Ketika dunia semakin terhubung secara digital, menjaga keamanan informasi menjadi semakin penting.",
+                            "Meskipun pengalaman ini hanyalah langkah awal dalam perjalanan belajar saya, pengalaman tersebut membantu saya memahami betapa luasnya dunia teknologi. Saya juga belajar bahwa untuk menguasai bidang teknis apa pun, seseorang membutuhkan waktu, kesabaran, latihan, dan kemauan untuk terus belajar meskipun menghadapi kesulitan.",
+                            "Saya mulai melihat pendidikan sebagai proses yang terus berjalan, bukan sebuah jalan yang memiliki batas akhir. Akan selalu ada konsep baru untuk dipahami, keterampilan baru untuk dilatih, dan kesempatan baru untuk berkembang."
+                        ]
+                    },
+                    {
+                        title: "Babak Baru di Indonesia",
+                        paragraphs: [
+                            "Pada akhirnya, kehidupan membawa saya ke babak baru yang jauh dari tempat perjalanan saya dimulai. Saya pindah dari Yaman ke Indonesia untuk melanjutkan pendidikan dan menemukan peluang baru.",
+                            "Pindah ke negara lain bukan hanya tentang mengubah tempat tinggal. Ini berarti memasuki lingkungan yang berbeda, mengenal budaya baru, berkomunikasi menggunakan bahasa yang berbeda, dan belajar beradaptasi. Hal ini juga berarti memiliki tanggung jawab yang lebih besar terhadap keputusan dan kehidupan sehari-hari.",
+                            "Indonesia menjadi tempat saya melanjutkan pendidikan, tetapi juga menjadi tempat untuk belajar di luar ruang kelas. Setiap pengalaman baru memberikan pelajaran: bagaimana berkomunikasi, memahami orang-orang dari latar belakang berbeda, dan menjadi lebih mandiri.",
+                            "Saya mulai mempelajari Sistem Informasi di Universitas Duta Bangsa, Surakarta. Ini merupakan langkah penting karena saya mulai memahami hubungan antara teknologi, manusia, organisasi, dan kehidupan sehari-hari dengan lebih luas."
+                        ]
+                    },
+                    {
+                        title: "Memahami Sistem Informasi",
+                        paragraphs: [
+                            "Belajar Sistem Informasi membantu saya melihat teknologi dari berbagai sudut pandang. Bidang ini bukan hanya tentang komputer atau pemrograman. Bidang ini juga berkaitan dengan memahami masalah, menganalisis kebutuhan, mengelola informasi, dan merancang sistem yang dapat membantu manusia serta organisasi bekerja dengan lebih baik.",
+                            "Melalui perkuliahan, saya mulai mengenal berbagai mata pelajaran seperti pemrograman, basis data, jaringan komputer, dan analisis sistem. Setiap mata pelajaran memberikan bagian yang berbeda dari pemahaman tersebut.",
+                            "Pemrograman mengajarkan saya bagaimana mengubah ide dan instruksi menjadi sesuatu yang dapat dijalankan oleh komputer. Basis data membantu saya memahami cara informasi disusun, disimpan, dan dikelola. Jaringan komputer memperkenalkan saya pada cara perangkat saling berkomunikasi dan bagaimana sistem yang terhubung bekerja.",
+                            "Analisis sistem mendorong saya untuk berpikir dengan teliti sebelum membuat solusi. Saya belajar memahami masalah, mempertimbangkan kebutuhan pengguna, dan memikirkan bagaimana sebuah sistem seharusnya bekerja. Semua mata pelajaran ini membantu saya membangun dasar untuk masa depan di bidang teknologi."
+                        ]
+                    },
+                    {
+                        title: "Belajar di Luar Universitas",
+                        paragraphs: [
+                            "Saya percaya bahwa pendidikan tidak berakhir ketika sebuah perkuliahan selesai. Universitas memberikan dasar yang penting, tetapi pembelajaran mandiri dan pengalaman praktik juga sangat diperlukan.",
+                            "Ketika belajar pemrograman, saya ingin berlatih menulis kode dan membuat aplikasi sederhana. Ketika mempelajari basis data, saya ingin membuatnya, mengelola informasi, dan memahami bagaimana data digunakan dalam situasi nyata. Ketika mempelajari cybersecurity, saya ingin memahami prinsip perlindungan digital dan mengembangkan pengetahuan secara bertanggung jawab.",
+                            "Saya juga tertarik pada kecerdasan buatan dan bagaimana teknologi tersebut dapat mengubah cara manusia bekerja, berkomunikasi, dan menyelesaikan masalah. Saya tahu bidang-bidang ini membutuhkan pembelajaran yang serius, sehingga saya menganggapnya sebagai bagian dari perjalanan jangka panjang.",
+                            "Selain pengetahuan teknis, saya ingin terus meningkatkan kemampuan bahasa Inggris dan bahasa Indonesia. Komunikasi memungkinkan kita bertukar ide, bekerja dengan orang dari berbagai latar belakang, dan menjadi bagian dari dunia pembelajaran yang lebih luas."
+                        ]
+                    },
+                    {
+                        title: "Mengubah Pengetahuan Menjadi Sesuatu yang Bermakna",
+                        paragraphs: [
+                            "Salah satu ambisi saya adalah menghubungkan apa yang saya pelajari dengan proyek nyata. Saya ingin melangkah lebih jauh daripada sekadar membaca tentang sebuah ide. Saya ingin mulai mengubah ide tersebut menjadi sesuatu yang dapat diuji, dikembangkan, dan digunakan.",
+                            "Proyek pribadi memberi saya kesempatan untuk bereksperimen, membuat kesalahan, menyelesaikan masalah, dan memahami bagaimana berbagai teknologi saling berhubungan. Proyek juga membantu saya menemukan bidang yang paling saya sukai dan keterampilan yang masih perlu saya tingkatkan.",
+                            "Saya berharap dapat mengembangkan kemampuan yang lebih kuat dalam pengembangan perangkat lunak, sistem informasi, cybersecurity, dan kecerdasan buatan. Di masa depan, saya ingin menggunakan pengetahuan tersebut untuk menciptakan solusi digital yang bermanfaat dan berkontribusi pada proyek yang memiliki nilai nyata.",
+                            "Saya memahami bahwa semua itu membutuhkan waktu. Akan ada tantangan, materi yang belum familiar, dan masa ketika perkembangan terasa lambat. Namun, saya percaya bahwa usaha yang konsisten dan rasa ingin tahu dapat membawa seseorang lebih jauh."
+                        ]
+                    },
+                    {
+                        title: "Perjalanan Ini Masih Berlanjut",
+                        paragraphs: [
+                            "Ketika melihat perjalanan saya sejauh ini, saya tidak melihat sebuah cerita yang telah selesai. Saya melihat sebuah proses yang masih berkembang. Dari awal perjalanan di Yaman hingga kehidupan pendidikan saya di Indonesia, setiap tahap telah memberikan sesuatu kepada diri saya yang sedang saya bangun.",
+                            "Saya masih seorang pembelajar. Ada banyak hal yang belum saya kuasai, keterampilan yang ingin saya kembangkan, dan pengalaman yang masih menunggu. Saya tidak menganggap hal tersebut sebagai kelemahan. Saya melihatnya sebagai pengingat bahwa selalu ada ruang untuk berkembang.",
+                            "Tujuan saya bukan hanya menyelesaikan persyaratan akademik atau mengumpulkan sertifikat. Saya ingin membangun pemahaman yang nyata, mengembangkan kemampuan praktis, dan menjadi seseorang yang mampu mengubah pengetahuan menjadi karya yang bermakna.",
+                            "Saya berharap dapat terus melanjutkan pendidikan, menjelajahi bidang baru, membangun proyek yang bermanfaat, dan suatu hari mendirikan sesuatu milik saya sendiri di dunia teknologi dan bisnis. Masa depan belum sepenuhnya tertulis, dan itulah yang membuat perjalanan ini menarik.",
+                            "Bagi saya, pendidikan bukanlah tujuan akhir yang suatu hari akan kita capai. Pendidikan adalah perjalanan yang terus berlangsung selama kita memiliki rasa ingin tahu, tekad, dan kemauan untuk berkembang."
+                        ]
+                    }
+                ],
+
+                quote: "Saya belajar bukan hanya untuk mengetahui lebih banyak, tetapi untuk menjadi seseorang yang mampu melakukan lebih banyak."
+            }
+        };
+
+        function changeLanguage(language) {
+            const data = stories[language];
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+            document.body.dir = language === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.dataset.i18n;
+                element.textContent = data[key];
+            });
+
+            const storyContainer = document.getElementById("story");
+            storyContainer.innerHTML = "";
+
+            data.chapters.forEach(chapter => {
+                const section = document.createElement("section");
+                section.className = "chapter";
+
+                const heading = document.createElement("h2");
+                heading.textContent = chapter.title;
+                section.appendChild(heading);
+
+                chapter.paragraphs.forEach(paragraph => {
+                    const p = document.createElement("p");
+                    p.textContent = paragraph;
+                    section.appendChild(p);
+                });
+
+                storyContainer.appendChild(section);
+            });
+
+            const quote = document.createElement("div");
+            quote.className = "quote";
+            quote.textContent = data.quote;
+            storyContainer.appendChild(quote);
+
+            document.querySelectorAll(".languages button").forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.lang === language
+                );
+            });
+
+            localStorage.setItem("nabil-language", language);
+        }
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const savedLanguage = localStorage.getItem("nabil-language");
+        changeLanguage(
+            savedLanguage && stories[savedLanguage] ? savedLanguage : "en"
+        );
+    </script>
+
+</body>
+</html>
