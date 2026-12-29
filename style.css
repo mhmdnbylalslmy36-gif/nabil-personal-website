@@ -777,10 +777,45 @@ body[dir="rtl"] .card-arrow {
 
 }
 
-/* Arabic language correction */
-body[dir="rtl"] {
-    font-family: "Cairo", "Noto Naskh Arabic", Tahoma, sans-serif;
+/* =========================================
+   FINAL LANGUAGE FIX
+========================================= */
+
+/* Arabic language */
+html[lang="ar"],
+html[lang="ar"] body {
+    font-family: "Cairo", sans-serif !important;
     direction: rtl;
     text-align: right;
 }
 
+/* Apply Arabic font to all page elements */
+html[lang="ar"] body * {
+    font-family: "Cairo", sans-serif;
+}
+
+/* Keep form fields centered */
+html[lang="ar"] #visitorName {
+    text-align: center;
+}
+
+/* Keep centered sections centered */
+html[lang="ar"] .welcome-content,
+html[lang="ar"] .greeting-content,
+html[lang="ar"] .section-heading,
+html[lang="ar"] .about-section,
+html[lang="ar"] footer {
+    text-align: center;
+}
+
+/* English and Indonesian */
+html[lang="en"],
+html[lang="id"] {
+    direction: ltr;
+    text-align: left;
+}
+
+html[lang="en"] body,
+html[lang="id"] body {
+    font-family: "Montserrat", sans-serif;
+}
