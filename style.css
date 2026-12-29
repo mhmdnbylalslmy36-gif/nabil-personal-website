@@ -776,3 +776,11 @@ body[dir="rtl"] .card-arrow {
     }
 
 }
+
+/* Arabic language correction */
+body[dir="rtl"] {
+    font-family: "Cairo", "Noto Naskh Arabic", Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+

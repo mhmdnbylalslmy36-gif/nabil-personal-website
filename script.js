@@ -1,4 +1,4 @@
-
+﻿
 const translations = {
     en: {
         welcomeSubtitle: "A PERSONAL WORLD OF AMBITION",
@@ -22,7 +22,7 @@ const translations = {
         heroEyebrow: "PERSONAL WEBSITE & PORTFOLIO",
         heroTitle: "Nabil",
         heroSubtitle: "Building My Future, One Step at a Time.",
-        heroDescription: "Welcome to my world — a place where my story, education, interests, projects and ambitions come together.",
+        heroDescription: "Welcome to my world â€” a place where my story, education, interests, projects and ambitions come together.",
         heroButton: "EXPLORE MY WORLD",
         imageCaption: "THE PERSON BEHIND THE JOURNEY",
 
@@ -58,60 +58,60 @@ const translations = {
     },
 
     ar: {
-        welcomeSubtitle: "عالم شخصي مليء بالطموح",
-        visitorTitle: "قبل أن نبدأ...",
-        visitorDescription: "ما الاسم الذي تحب أن أناديك به؟",
-        namePlaceholder: "اكتب اسمك هنا",
-        chooseLanguage: "اختر لغتك",
-        enterButton: "ادخل إلى عالمي",
-        welcomeFooter: "رحلة من التعلم والنمو والطموح",
+        welcomeSubtitle: "Ø¹Ø§Ù„Ù… Ø´Ø®ØµÙŠ Ù…Ù„ÙŠØ¡ Ø¨Ø§Ù„Ø·Ù…ÙˆØ­",
+        visitorTitle: "Ù‚Ø¨Ù„ Ø£Ù† Ù†Ø¨Ø¯Ø£...",
+        visitorDescription: "Ù…Ø§ Ø§Ù„Ø§Ø³Ù… Ø§Ù„Ø°ÙŠ ØªØ­Ø¨ Ø£Ù† Ø£Ù†Ø§Ø¯ÙŠÙƒ Ø¨Ù‡ØŸ",
+        namePlaceholder: "Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ù‡Ù†Ø§",
+        chooseLanguage: "Ø§Ø®ØªØ± Ù„ØºØªÙƒ",
+        enterButton: "Ø§Ø¯Ø®Ù„ Ø¥Ù„Ù‰ Ø¹Ø§Ù„Ù…ÙŠ",
+        welcomeFooter: "Ø±Ø­Ù„Ø© Ù…Ù† Ø§Ù„ØªØ¹Ù„Ù… ÙˆØ§Ù„Ù†Ù…Ùˆ ÙˆØ§Ù„Ø·Ù…ÙˆØ­",
 
-        greetingLabel: "ترحيب حار",
-        greetingTitle: "مرحباً بك في عالمي الشخصي والتعليمي.",
-        greetingMessage: "يسعدني وجودك هنا. أدعوك لاكتشاف قصتي، ورحلتي التعليمية، وحياتي اليومية، واهتماماتي وطموحاتي المستقبلية.",
-        discoverButton: "اكتشف عالمي",
+        greetingLabel: "ØªØ±Ø­ÙŠØ¨ Ø­Ø§Ø±",
+        greetingTitle: "Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ø¹Ø§Ù„Ù…ÙŠ Ø§Ù„Ø´Ø®ØµÙŠ ÙˆØ§Ù„ØªØ¹Ù„ÙŠÙ…ÙŠ.",
+        greetingMessage: "ÙŠØ³Ø¹Ø¯Ù†ÙŠ ÙˆØ¬ÙˆØ¯Ùƒ Ù‡Ù†Ø§. Ø£Ø¯Ø¹ÙˆÙƒ Ù„Ø§ÙƒØªØ´Ø§Ù Ù‚ØµØªÙŠØŒ ÙˆØ±Ø­Ù„ØªÙŠ Ø§Ù„ØªØ¹Ù„ÙŠÙ…ÙŠØ©ØŒ ÙˆØ­ÙŠØ§ØªÙŠ Ø§Ù„ÙŠÙˆÙ…ÙŠØ©ØŒ ÙˆØ§Ù‡ØªÙ…Ø§Ù…Ø§ØªÙŠ ÙˆØ·Ù…ÙˆØ­Ø§ØªÙŠ Ø§Ù„Ù…Ø³ØªÙ‚Ø¨Ù„ÙŠØ©.",
+        discoverButton: "Ø§ÙƒØªØ´Ù Ø¹Ø§Ù„Ù…ÙŠ",
 
-        navHome: "الرئيسية",
-        navExplore: "اكتشف",
-        navAbout: "من أنا",
-        navContact: "التواصل",
+        navHome: "Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©",
+        navExplore: "Ø§ÙƒØªØ´Ù",
+        navAbout: "Ù…Ù† Ø£Ù†Ø§",
+        navContact: "Ø§Ù„ØªÙˆØ§ØµÙ„",
 
-        heroEyebrow: "موقعي الشخصي ومعرض أعمالي",
-        heroTitle: "نبيل",
-        heroSubtitle: "أبني مستقبلي، خطوة بعد خطوة.",
-        heroDescription: "أهلاً بك في عالمي، المكان الذي تجتمع فيه قصتي وتعليمي واهتماماتي ومشاريعي وطموحاتي.",
-        heroButton: "اكتشف عالمي",
-        imageCaption: "الشخص الذي يقف خلف هذه الرحلة",
+        heroEyebrow: "Ù…ÙˆÙ‚Ø¹ÙŠ Ø§Ù„Ø´Ø®ØµÙŠ ÙˆÙ…Ø¹Ø±Ø¶ Ø£Ø¹Ù…Ø§Ù„ÙŠ",
+        heroTitle: "Ù†Ø¨ÙŠÙ„",
+        heroSubtitle: "Ø£Ø¨Ù†ÙŠ Ù…Ø³ØªÙ‚Ø¨Ù„ÙŠØŒ Ø®Ø·ÙˆØ© Ø¨Ø¹Ø¯ Ø®Ø·ÙˆØ©.",
+        heroDescription: "Ø£Ù‡Ù„Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ø¹Ø§Ù„Ù…ÙŠØŒ Ø§Ù„Ù…ÙƒØ§Ù† Ø§Ù„Ø°ÙŠ ØªØ¬ØªÙ…Ø¹ ÙÙŠÙ‡ Ù‚ØµØªÙŠ ÙˆØªØ¹Ù„ÙŠÙ…ÙŠ ÙˆØ§Ù‡ØªÙ…Ø§Ù…Ø§ØªÙŠ ÙˆÙ…Ø´Ø§Ø±ÙŠØ¹ÙŠ ÙˆØ·Ù…ÙˆØ­Ø§ØªÙŠ.",
+        heroButton: "Ø§ÙƒØªØ´Ù Ø¹Ø§Ù„Ù…ÙŠ",
+        imageCaption: "Ø§Ù„Ø´Ø®Øµ Ø§Ù„Ø°ÙŠ ÙŠÙ‚Ù Ø®Ù„Ù Ù‡Ø°Ù‡ Ø§Ù„Ø±Ø­Ù„Ø©",
 
-        exploreEyebrow: "اكتشف",
-        exploreTitle: "اكتشف عالمي",
-        exploreDescription: "كل صفحة تحكي جزءاً مختلفاً من رحلتي.",
+        exploreEyebrow: "Ø§ÙƒØªØ´Ù",
+        exploreTitle: "Ø§ÙƒØªØ´Ù Ø¹Ø§Ù„Ù…ÙŠ",
+        exploreDescription: "ÙƒÙ„ ØµÙØ­Ø© ØªØ­ÙƒÙŠ Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ø®ØªÙ„ÙØ§Ù‹ Ù…Ù† Ø±Ø­Ù„ØªÙŠ.",
 
-        cardStory: "قصتي",
-        descStory: "خلفيتي وتجربتي ورحلتي الشخصية.",
-        cardEducation: "التعليم",
-        descEducation: "رحلتي التعليمية وما أتعلمه.",
-        cardUniversity: "حياتي الجامعية",
-        descUniversity: "تجربتي الجامعية في إندونيسيا.",
-        cardDaily: "حياتي اليومية",
-        descDaily: "تجاربي اليومية والأماكن والذكريات.",
-        cardFitness: "الجيم واللياقة",
-        descFitness: "الانضباط والتدريب والتطور الشخصي.",
-        cardInterests: "اهتماماتي",
-        descInterests: "التكنولوجيا والبرمجة والأمن السيبراني.",
-        cardProjects: "مشاريعي",
-        descProjects: "الأفكار والمشاريع التي أعمل عليها.",
-        cardVision: "رؤيتي",
-        descVision: "طموحاتي وخططي للمستقبل.",
-        cardContact: "التواصل",
-        descContact: "تواصل معي وتعرّف إليّ.",
+        cardStory: "Ù‚ØµØªÙŠ",
+        descStory: "Ø®Ù„ÙÙŠØªÙŠ ÙˆØªØ¬Ø±Ø¨ØªÙŠ ÙˆØ±Ø­Ù„ØªÙŠ Ø§Ù„Ø´Ø®ØµÙŠØ©.",
+        cardEducation: "Ø§Ù„ØªØ¹Ù„ÙŠÙ…",
+        descEducation: "Ø±Ø­Ù„ØªÙŠ Ø§Ù„ØªØ¹Ù„ÙŠÙ…ÙŠØ© ÙˆÙ…Ø§ Ø£ØªØ¹Ù„Ù…Ù‡.",
+        cardUniversity: "Ø­ÙŠØ§ØªÙŠ Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ©",
+        descUniversity: "ØªØ¬Ø±Ø¨ØªÙŠ Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ© ÙÙŠ Ø¥Ù†Ø¯ÙˆÙ†ÙŠØ³ÙŠØ§.",
+        cardDaily: "Ø­ÙŠØ§ØªÙŠ Ø§Ù„ÙŠÙˆÙ…ÙŠØ©",
+        descDaily: "ØªØ¬Ø§Ø±Ø¨ÙŠ Ø§Ù„ÙŠÙˆÙ…ÙŠØ© ÙˆØ§Ù„Ø£Ù…Ø§ÙƒÙ† ÙˆØ§Ù„Ø°ÙƒØ±ÙŠØ§Øª.",
+        cardFitness: "Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ù„ÙŠØ§Ù‚Ø©",
+        descFitness: "Ø§Ù„Ø§Ù†Ø¶Ø¨Ø§Ø· ÙˆØ§Ù„ØªØ¯Ø±ÙŠØ¨ ÙˆØ§Ù„ØªØ·ÙˆØ± Ø§Ù„Ø´Ø®ØµÙŠ.",
+        cardInterests: "Ø§Ù‡ØªÙ…Ø§Ù…Ø§ØªÙŠ",
+        descInterests: "Ø§Ù„ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ§ ÙˆØ§Ù„Ø¨Ø±Ù…Ø¬Ø© ÙˆØ§Ù„Ø£Ù…Ù† Ø§Ù„Ø³ÙŠØ¨Ø±Ø§Ù†ÙŠ.",
+        cardProjects: "Ù…Ø´Ø§Ø±ÙŠØ¹ÙŠ",
+        descProjects: "Ø§Ù„Ø£ÙÙƒØ§Ø± ÙˆØ§Ù„Ù…Ø´Ø§Ø±ÙŠØ¹ Ø§Ù„ØªÙŠ Ø£Ø¹Ù…Ù„ Ø¹Ù„ÙŠÙ‡Ø§.",
+        cardVision: "Ø±Ø¤ÙŠØªÙŠ",
+        descVision: "Ø·Ù…ÙˆØ­Ø§ØªÙŠ ÙˆØ®Ø·Ø·ÙŠ Ù„Ù„Ù…Ø³ØªÙ‚Ø¨Ù„.",
+        cardContact: "Ø§Ù„ØªÙˆØ§ØµÙ„",
+        descContact: "ØªÙˆØ§ØµÙ„ Ù…Ø¹ÙŠ ÙˆØªØ¹Ø±Ù‘Ù Ø¥Ù„ÙŠÙ‘.",
 
-        aboutEyebrow: "نبذة عني",
-        aboutTitle: "أنا أكثر من مجرد اسم",
-        aboutDescription: "أنا طالب وشغوف بالتعلم، وأؤمن بالتطور المستمر. هذا الموقع يعكس رحلتي وتجربتي وأحلامي.",
+        aboutEyebrow: "Ù†Ø¨Ø°Ø© Ø¹Ù†ÙŠ",
+        aboutTitle: "Ø£Ù†Ø§ Ø£ÙƒØ«Ø± Ù…Ù† Ù…Ø¬Ø±Ø¯ Ø§Ø³Ù…",
+        aboutDescription: "Ø£Ù†Ø§ Ø·Ø§Ù„Ø¨ ÙˆØ´ØºÙˆÙ Ø¨Ø§Ù„ØªØ¹Ù„Ù…ØŒ ÙˆØ£Ø¤Ù…Ù† Ø¨Ø§Ù„ØªØ·ÙˆØ± Ø§Ù„Ù…Ø³ØªÙ…Ø±. Ù‡Ø°Ø§ Ø§Ù„Ù…ÙˆÙ‚Ø¹ ÙŠØ¹ÙƒØ³ Ø±Ø­Ù„ØªÙŠ ÙˆØªØ¬Ø±Ø¨ØªÙŠ ÙˆØ£Ø­Ù„Ø§Ù…ÙŠ.",
 
-        footerText: "عالمي الشخصي. إمكانيات بلا حدود.",
-        emptyName: "من فضلك اكتب اسمك أولاً."
+        footerText: "Ø¹Ø§Ù„Ù…ÙŠ Ø§Ù„Ø´Ø®ØµÙŠ. Ø¥Ù…ÙƒØ§Ù†ÙŠØ§Øª Ø¨Ù„Ø§ Ø­Ø¯ÙˆØ¯.",
+        emptyName: "Ù…Ù† ÙØ¶Ù„Ùƒ Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ø£ÙˆÙ„Ø§Ù‹."
     },
 
     id: {
@@ -136,7 +136,7 @@ const translations = {
         heroEyebrow: "WEBSITE PRIBADI & PORTOFOLIO",
         heroTitle: "Nabil",
         heroSubtitle: "Membangun Masa Depan, Selangkah demi Selangkah.",
-        heroDescription: "Selamat datang di dunia saya — tempat cerita, pendidikan, minat, proyek, dan ambisi saya bertemu.",
+        heroDescription: "Selamat datang di dunia saya â€” tempat cerita, pendidikan, minat, proyek, dan ambisi saya bertemu.",
         heroButton: "JELAJAHI DUNIA SAYA",
         imageCaption: "SOSOK DI BALIK PERJALANAN INI",
 
@@ -279,7 +279,7 @@ async function sendVisitorNotification(visitorName) {
 
     const visitorLanguages = {
         en: "English",
-        ar: "العربية",
+        ar: "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©",
         id: "Bahasa Indonesia"
     };
 
@@ -322,6 +322,7 @@ function setLanguage(language) {
 
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+    document.body.dir = language === "ar" ? "rtl" : "ltr";
 
     if (document.body) {
         document.body.dir = language === "ar" ? "rtl" : "ltr";
@@ -375,7 +376,7 @@ function updateGreeting() {
 
     const messages = {
         en: `Welcome, ${currentVisitor}!`,
-        ar: `أهلاً بك، ${currentVisitor}!`,
+        ar: `Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙƒØŒ ${currentVisitor}!`,
         id: `Selamat datang, ${currentVisitor}!`
     };
 
@@ -583,3 +584,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("NABIL website initialized successfully.");
 });
+
